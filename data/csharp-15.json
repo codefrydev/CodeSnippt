@@ -1,0 +1,42 @@
+{
+  "category": "C# 15",
+  "iconKey": "Hash",
+  "snippets": [
+    {
+      "id": "cs15-1",
+      "title": "Union types",
+      "code": "public record class Cat(string Name);\npublic record class Dog(string Name);\npublic record class Bird(string Name);\n\npublic union Pet(Cat, Dog, Bird);\n\nstring Speak(Pet pet) => pet switch\n{\n    Cat c => $\"{c.Name}: Meow\",\n    Dog d => $\"{d.Name}: Woof\",\n    Bird b => $\"{b.Name}: Chirp\"\n};",
+      "desc": "Defines a closed set of case types with 'union' and enables compiler-checked exhaustive switch expressions without a default branch."
+    },
+    {
+      "id": "cs15-2",
+      "title": "Closed hierarchies",
+      "code": "public closed record class GateState;\npublic sealed record class Open : GateState;\npublic sealed record class Closed : GateState;\n\nstring Describe(GateState state) => state switch\n{\n    Open => \"Gate is open\",\n    Closed => \"Gate is closed\"\n};",
+      "desc": "Restricts inheritance to the current assembly with 'closed', allowing exhaustive pattern matching without a fallback arm."
+    },
+    {
+      "id": "cs15-3",
+      "title": "Collection expression arguments (with)",
+      "code": "Dictionary<string, int> scores = [\n    with(StringComparer.OrdinalIgnoreCase),\n    .. batch1,\n    .. batch2\n];",
+      "desc": "Passes constructor arguments (like a custom comparer or initial capacity) as the first element of a collection expression using with(...)."
+    },
+    {
+      "id": "cs15-4",
+      "title": "Extension indexers",
+      "code": "public static class BitExtensions\n{\n    extension(int value)\n    {\n        public bool this[int bitIndex] => (value & (1 << bitIndex)) != 0;\n    }\n}\n\nbool isBit3Set = 8[3]; // true",
+      "desc": "Adds indexer ([]) syntax to existing types inside an extension block."
+    },
+    {
+      "id": "cs15-5",
+      "title": "Labeled break and continue",
+      "code": "scan: foreach (var warehouse in warehouses)\n{\n    foreach (var bin in warehouse.Bins)\n    {\n        if (bin.IsAvailable)\n        {\n            Reserve(bin);\n            break scan;\n        }\n    }\n}",
+      "desc": "Breaks or continues an outer loop directly by label without boolean tracking flags."
+    },
+    {
+      "id": "cs15-6",
+      "title": "Expression-level unsafe(expr) (Preview)",
+      "code": "int first = unsafe(*ptr);\n// Scopes unsafe context to a single expression (requires <LangVersion>preview</LangVersion>).",
+      "desc": "Tightly scopes an unsafe memory-access expression using unsafe(expr) instead of an entire unsafe block."
+    }
+  ]
+}

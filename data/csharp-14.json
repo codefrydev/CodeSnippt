@@ -1,0 +1,48 @@
+{
+  "category": "C# 14",
+  "iconKey": "Hash",
+  "snippets": [
+    {
+      "id": "cs14-1",
+      "title": "Extension members (properties & static extensions)",
+      "code": "public static class EnumerableExtensions\n{\n    extension<TSource>(IEnumerable<TSource> source)\n    {\n        public bool IsEmpty => !source.Any();\n    }\n\n    extension<TSource>(IEnumerable<TSource>)\n    {\n        public static IEnumerable<TSource> Identity => [];\n    }\n}",
+      "desc": "Declares instance extension properties and static extension members on types using the C# 14 extension block."
+    },
+    {
+      "id": "cs14-2",
+      "title": "The field keyword (field-backed properties)",
+      "code": "public string Message\n{\n    get;\n    set => field = value ?? throw new ArgumentNullException(nameof(value));\n}",
+      "desc": "Accesses the compiler-synthesized backing field directly via 'field' without declaring a manual private field."
+    },
+    {
+      "id": "cs14-3",
+      "title": "Null-conditional assignment (?.=)",
+      "code": "customer?.Order = GetCurrentOrder();\nsettings?.RetryCount += 1;",
+      "desc": "Assigns or updates a property only when the receiver is non-null, skipping the right-hand side otherwise."
+    },
+    {
+      "id": "cs14-4",
+      "title": "nameof with unbound generic types",
+      "code": "string listName = nameof(List<>);        // \"List\"\nstring dictName = nameof(Dictionary<,>); // \"Dictionary\"",
+      "desc": "Evaluates nameof() on unbound generic types without specifying dummy type arguments."
+    },
+    {
+      "id": "cs14-5",
+      "title": "Implicit Span<T> and ReadOnlySpan<T> conversions",
+      "code": "void LogItems(ReadOnlySpan<int> items) { /* ... */ }\n\nint[] numbers = [1, 2, 3];\nLogItems(numbers); // Implicitly converts T[] to ReadOnlySpan<T>",
+      "desc": "Enables natural implicit conversions between arrays, Span<T>, and ReadOnlySpan<T> for low-allocation code."
+    },
+    {
+      "id": "cs14-6",
+      "title": "Modifiers on simple lambda parameters",
+      "code": "delegate bool TryParse<T>(string text, out T result);\n\nTryParse<int> parse = (text, out result) => int.TryParse(text, out result);",
+      "desc": "Applies ref, in, out, or scoped modifiers to lambda parameters without repeating explicit parameter types."
+    },
+    {
+      "id": "cs14-7",
+      "title": "Partial constructors and partial events",
+      "code": "public partial class AppConfig\n{\n    public partial AppConfig(string env);\n    public partial event EventHandler? Changed;\n}\n\npublic partial class AppConfig\n{\n    public partial AppConfig(string env) { /* generated or manual impl */ }\n    public partial event EventHandler? Changed { add { } remove { } }\n}",
+      "desc": "Splits constructor and event declarations from their implementations across partial class files."
+    }
+  ]
+}

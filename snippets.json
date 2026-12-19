@@ -396,6 +396,192 @@
     ]
   },
   {
+    "category": "C# 12",
+    "iconKey": "Hash",
+    "snippets": [
+      {
+        "id": "cs12-1",
+        "title": "Primary constructors on classes and structs",
+        "code": "public sealed class UserService(IUserRepository repo, ILogger<UserService> logger)\n{\n    public Task<User?> GetAsync(int id)\n    {\n        logger.LogInformation(\"Fetching user {Id}\", id);\n        return repo.FindAsync(id);\n    }\n}",
+        "desc": "Declares constructor parameters directly on the class or struct header, eliminating boilerplate private fields."
+      },
+      {
+        "id": "cs12-2",
+        "title": "Collection expressions and spread element (..)",
+        "code": "int[] a = [1, 2, 3];\nint[] b = [4, 5];\nint[] combined = [.. a, 0, .. b]; // [1, 2, 3, 0, 4, 5]",
+        "desc": "Creates arrays, lists, or spans with unified [...] syntax and merges collections with the spread operator '..'."
+      },
+      {
+        "id": "cs12-3",
+        "title": "Default lambda parameters",
+        "code": "var increment = (int value, int step = 1) => value + step;\n\nint a = increment(5);    // 6\nint b = increment(5, 3); // 8",
+        "desc": "Supports default values for parameters in lambda expressions, just like regular methods."
+      },
+      {
+        "id": "cs12-4",
+        "title": "Alias any type with using",
+        "code": "using Point = (int X, int Y);\nusing Scores = System.Collections.Generic.Dictionary<string, int>;\n\nPoint origin = (0, 0);",
+        "desc": "Creates semantic type aliases for tuples, arrays, pointers, or generic types using 'using'."
+      },
+      {
+        "id": "cs12-5",
+        "title": "Inline arrays ([InlineArray])",
+        "code": "[System.Runtime.CompilerServices.InlineArray(4)]\npublic struct Buffer4<T>\n{\n    private T _element0;\n}\n\nvar buf = new Buffer4<int>();\nbuf[0] = 42;",
+        "desc": "Defines fixed-size, stack-friendly struct arrays without unsafe code."
+      },
+      {
+        "id": "cs12-6",
+        "title": "ref readonly parameters",
+        "code": "void Inspect(ref readonly LargeStruct data)\n{\n    Console.WriteLine(data.Id);\n}",
+        "desc": "Passes large structs by reference for zero-copy performance while preventing modification."
+      },
+      {
+        "id": "cs12-7",
+        "title": "Experimental attribute ([Experimental])",
+        "code": "[System.Diagnostics.CodeAnalysis.Experimental(\"MYLIB001\")]\npublic void PreviewFeature()\n{\n    // Callers get a compiler diagnostic unless suppressed\n}",
+        "desc": "Marks preview APIs so callers receive a compile-time diagnostic warning/error."
+      }
+    ]
+  },
+  {
+    "category": "C# 13",
+    "iconKey": "Hash",
+    "snippets": [
+      {
+        "id": "cs13-1",
+        "title": "params collections (ReadOnlySpan / IEnumerable)",
+        "code": "void LogAll(params ReadOnlySpan<string> items)\n{\n    foreach (var item in items) Console.WriteLine(item);\n}\n\nLogAll(\"one\", \"two\", \"three\");",
+        "desc": "Allows params parameters to be ReadOnlySpan<T>, Span<T>, IEnumerable<T>, or List<T> instead of only arrays."
+      },
+      {
+        "id": "cs13-2",
+        "title": "System.Threading.Lock type",
+        "code": "private readonly Lock _lock = new();\n\npublic void Update()\n{\n    using (_lock.EnterScope())\n    {\n        // Thread-safe critical section\n    }\n}",
+        "desc": "Uses the dedicated .NET 9 Lock type with lock(_lock) or EnterScope() for faster, cleaner synchronization."
+      },
+      {
+        "id": "cs13-3",
+        "title": "Escape sequence \\e (ESC character)",
+        "code": "string green = \"\\e[32mSuccess\\e[0m\";",
+        "desc": "Represents the ASCII Escape character (U+001B) cleanly in string and character literals without \\u001b."
+      },
+      {
+        "id": "cs13-4",
+        "title": "Implicit from-end index (^) in object initializers",
+        "code": "var buffer = new NumberBuffer\n{\n    Values = { [^1] = 100, [^2] = 50 }\n};",
+        "desc": "Supports the ^ from-end index operator directly inside object and collection initializers."
+      },
+      {
+        "id": "cs13-5",
+        "title": "Partial properties and partial indexers",
+        "code": "public partial class ViewModel\n{\n    public partial string Title { get; set; }\n}\n\npublic partial class ViewModel\n{\n    private string _title = \"\";\n    public partial string Title { get => _title; set => _title = value; }\n}",
+        "desc": "Allows source generators and partial classes to separate property/indexer declarations from implementations."
+      },
+      {
+        "id": "cs13-6",
+        "title": "allows ref struct generic constraint",
+        "code": "void Process<T>(T value) where T : allows ref struct\n{\n    // T can be Span<byte>, ReadOnlySpan<char>, etc.\n}",
+        "desc": "Permits ref struct types (such as Span<T>) to be passed as generic type arguments."
+      },
+      {
+        "id": "cs13-7",
+        "title": "OverloadResolutionPriorityAttribute",
+        "code": "[OverloadResolutionPriority(1)]\npublic static void Write(ReadOnlySpan<char> text) { /* preferred */ }\n\npublic static void Write(string text) { /* fallback */ }",
+        "desc": "Guides the compiler on which overload to prefer when multiple overloads are equally valid."
+      }
+    ]
+  },
+  {
+    "category": "C# 14",
+    "iconKey": "Hash",
+    "snippets": [
+      {
+        "id": "cs14-1",
+        "title": "Extension members (properties & static extensions)",
+        "code": "public static class EnumerableExtensions\n{\n    extension<TSource>(IEnumerable<TSource> source)\n    {\n        public bool IsEmpty => !source.Any();\n    }\n\n    extension<TSource>(IEnumerable<TSource>)\n    {\n        public static IEnumerable<TSource> Identity => [];\n    }\n}",
+        "desc": "Declares instance extension properties and static extension members on types using the C# 14 extension block."
+      },
+      {
+        "id": "cs14-2",
+        "title": "The field keyword (field-backed properties)",
+        "code": "public string Message\n{\n    get;\n    set => field = value ?? throw new ArgumentNullException(nameof(value));\n}",
+        "desc": "Accesses the compiler-synthesized backing field directly via 'field' without declaring a manual private field."
+      },
+      {
+        "id": "cs14-3",
+        "title": "Null-conditional assignment (?.=)",
+        "code": "customer?.Order = GetCurrentOrder();\nsettings?.RetryCount += 1;",
+        "desc": "Assigns or updates a property only when the receiver is non-null, skipping the right-hand side otherwise."
+      },
+      {
+        "id": "cs14-4",
+        "title": "nameof with unbound generic types",
+        "code": "string listName = nameof(List<>);        // \"List\"\nstring dictName = nameof(Dictionary<,>); // \"Dictionary\"",
+        "desc": "Evaluates nameof() on unbound generic types without specifying dummy type arguments."
+      },
+      {
+        "id": "cs14-5",
+        "title": "Implicit Span<T> and ReadOnlySpan<T> conversions",
+        "code": "void LogItems(ReadOnlySpan<int> items) { /* ... */ }\n\nint[] numbers = [1, 2, 3];\nLogItems(numbers); // Implicitly converts T[] to ReadOnlySpan<T>",
+        "desc": "Enables natural implicit conversions between arrays, Span<T>, and ReadOnlySpan<T> for low-allocation code."
+      },
+      {
+        "id": "cs14-6",
+        "title": "Modifiers on simple lambda parameters",
+        "code": "delegate bool TryParse<T>(string text, out T result);\n\nTryParse<int> parse = (text, out result) => int.TryParse(text, out result);",
+        "desc": "Applies ref, in, out, or scoped modifiers to lambda parameters without repeating explicit parameter types."
+      },
+      {
+        "id": "cs14-7",
+        "title": "Partial constructors and partial events",
+        "code": "public partial class AppConfig\n{\n    public partial AppConfig(string env);\n    public partial event EventHandler? Changed;\n}\n\npublic partial class AppConfig\n{\n    public partial AppConfig(string env) { /* generated or manual impl */ }\n    public partial event EventHandler? Changed { add { } remove { } }\n}",
+        "desc": "Splits constructor and event declarations from their implementations across partial class files."
+      }
+    ]
+  },
+  {
+    "category": "C# 15",
+    "iconKey": "Hash",
+    "snippets": [
+      {
+        "id": "cs15-1",
+        "title": "Union types",
+        "code": "public record class Cat(string Name);\npublic record class Dog(string Name);\npublic record class Bird(string Name);\n\npublic union Pet(Cat, Dog, Bird);\n\nstring Speak(Pet pet) => pet switch\n{\n    Cat c => $\"{c.Name}: Meow\",\n    Dog d => $\"{d.Name}: Woof\",\n    Bird b => $\"{b.Name}: Chirp\"\n};",
+        "desc": "Defines a closed set of case types with 'union' and enables compiler-checked exhaustive switch expressions without a default branch."
+      },
+      {
+        "id": "cs15-2",
+        "title": "Closed hierarchies",
+        "code": "public closed record class GateState;\npublic sealed record class Open : GateState;\npublic sealed record class Closed : GateState;\n\nstring Describe(GateState state) => state switch\n{\n    Open => \"Gate is open\",\n    Closed => \"Gate is closed\"\n};",
+        "desc": "Restricts inheritance to the current assembly with 'closed', allowing exhaustive pattern matching without a fallback arm."
+      },
+      {
+        "id": "cs15-3",
+        "title": "Collection expression arguments (with)",
+        "code": "Dictionary<string, int> scores = [\n    with(StringComparer.OrdinalIgnoreCase),\n    .. batch1,\n    .. batch2\n];",
+        "desc": "Passes constructor arguments (like a custom comparer or initial capacity) as the first element of a collection expression using with(...)."
+      },
+      {
+        "id": "cs15-4",
+        "title": "Extension indexers",
+        "code": "public static class BitExtensions\n{\n    extension(int value)\n    {\n        public bool this[int bitIndex] => (value & (1 << bitIndex)) != 0;\n    }\n}\n\nbool isBit3Set = 8[3]; // true",
+        "desc": "Adds indexer ([]) syntax to existing types inside an extension block."
+      },
+      {
+        "id": "cs15-5",
+        "title": "Labeled break and continue",
+        "code": "scan: foreach (var warehouse in warehouses)\n{\n    foreach (var bin in warehouse.Bins)\n    {\n        if (bin.IsAvailable)\n        {\n            Reserve(bin);\n            break scan;\n        }\n    }\n}",
+        "desc": "Breaks or continues an outer loop directly by label without boolean tracking flags."
+      },
+      {
+        "id": "cs15-6",
+        "title": "Expression-level unsafe(expr) (Preview)",
+        "code": "int first = unsafe(*ptr);\n// Scopes unsafe context to a single expression (requires <LangVersion>preview</LangVersion>).",
+        "desc": "Tightly scopes an unsafe memory-access expression using unsafe(expr) instead of an entire unsafe block."
+      }
+    ]
+  },
+  {
     "category": "Docker",
     "iconKey": "Terminal",
     "snippets": [

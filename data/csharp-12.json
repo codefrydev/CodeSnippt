@@ -1,0 +1,48 @@
+{
+  "category": "C# 12",
+  "iconKey": "Hash",
+  "snippets": [
+    {
+      "id": "cs12-1",
+      "title": "Primary constructors on classes and structs",
+      "code": "public sealed class UserService(IUserRepository repo, ILogger<UserService> logger)\n{\n    public Task<User?> GetAsync(int id)\n    {\n        logger.LogInformation(\"Fetching user {Id}\", id);\n        return repo.FindAsync(id);\n    }\n}",
+      "desc": "Declares constructor parameters directly on the class or struct header, eliminating boilerplate private fields."
+    },
+    {
+      "id": "cs12-2",
+      "title": "Collection expressions and spread element (..)",
+      "code": "int[] a = [1, 2, 3];\nint[] b = [4, 5];\nint[] combined = [.. a, 0, .. b]; // [1, 2, 3, 0, 4, 5]",
+      "desc": "Creates arrays, lists, or spans with unified [...] syntax and merges collections with the spread operator '..'."
+    },
+    {
+      "id": "cs12-3",
+      "title": "Default lambda parameters",
+      "code": "var increment = (int value, int step = 1) => value + step;\n\nint a = increment(5);    // 6\nint b = increment(5, 3); // 8",
+      "desc": "Supports default values for parameters in lambda expressions, just like regular methods."
+    },
+    {
+      "id": "cs12-4",
+      "title": "Alias any type with using",
+      "code": "using Point = (int X, int Y);\nusing Scores = System.Collections.Generic.Dictionary<string, int>;\n\nPoint origin = (0, 0);",
+      "desc": "Creates semantic type aliases for tuples, arrays, pointers, or generic types using 'using'."
+    },
+    {
+      "id": "cs12-5",
+      "title": "Inline arrays ([InlineArray])",
+      "code": "[System.Runtime.CompilerServices.InlineArray(4)]\npublic struct Buffer4<T>\n{\n    private T _element0;\n}\n\nvar buf = new Buffer4<int>();\nbuf[0] = 42;",
+      "desc": "Defines fixed-size, stack-friendly struct arrays without unsafe code."
+    },
+    {
+      "id": "cs12-6",
+      "title": "ref readonly parameters",
+      "code": "void Inspect(ref readonly LargeStruct data)\n{\n    Console.WriteLine(data.Id);\n}",
+      "desc": "Passes large structs by reference for zero-copy performance while preventing modification."
+    },
+    {
+      "id": "cs12-7",
+      "title": "Experimental attribute ([Experimental])",
+      "code": "[System.Diagnostics.CodeAnalysis.Experimental(\"MYLIB001\")]\npublic void PreviewFeature()\n{\n    // Callers get a compiler diagnostic unless suppressed\n}",
+      "desc": "Marks preview APIs so callers receive a compile-time diagnostic warning/error."
+    }
+  ]
+}

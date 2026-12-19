@@ -25,9 +25,10 @@ function escapeHtml(text) {
 }
 
 function modeForCategory(category) {
+    if (category === 'C#' || category?.startsWith('C# ')) {
+        return 'text/x-csharp';
+    }
     switch (category) {
-        case 'C#':
-            return 'text/x-csharp';
         case 'SQL':
             return 'text/x-sql';
         case 'Git':

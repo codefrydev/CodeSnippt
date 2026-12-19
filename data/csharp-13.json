@@ -1,0 +1,48 @@
+{
+  "category": "C# 13",
+  "iconKey": "Hash",
+  "snippets": [
+    {
+      "id": "cs13-1",
+      "title": "params collections (ReadOnlySpan / IEnumerable)",
+      "code": "void LogAll(params ReadOnlySpan<string> items)\n{\n    foreach (var item in items) Console.WriteLine(item);\n}\n\nLogAll(\"one\", \"two\", \"three\");",
+      "desc": "Allows params parameters to be ReadOnlySpan<T>, Span<T>, IEnumerable<T>, or List<T> instead of only arrays."
+    },
+    {
+      "id": "cs13-2",
+      "title": "System.Threading.Lock type",
+      "code": "private readonly Lock _lock = new();\n\npublic void Update()\n{\n    using (_lock.EnterScope())\n    {\n        // Thread-safe critical section\n    }\n}",
+      "desc": "Uses the dedicated .NET 9 Lock type with lock(_lock) or EnterScope() for faster, cleaner synchronization."
+    },
+    {
+      "id": "cs13-3",
+      "title": "Escape sequence \\e (ESC character)",
+      "code": "string green = \"\\e[32mSuccess\\e[0m\";",
+      "desc": "Represents the ASCII Escape character (U+001B) cleanly in string and character literals without \\u001b."
+    },
+    {
+      "id": "cs13-4",
+      "title": "Implicit from-end index (^) in object initializers",
+      "code": "var buffer = new NumberBuffer\n{\n    Values = { [^1] = 100, [^2] = 50 }\n};",
+      "desc": "Supports the ^ from-end index operator directly inside object and collection initializers."
+    },
+    {
+      "id": "cs13-5",
+      "title": "Partial properties and partial indexers",
+      "code": "public partial class ViewModel\n{\n    public partial string Title { get; set; }\n}\n\npublic partial class ViewModel\n{\n    private string _title = \"\";\n    public partial string Title { get => _title; set => _title = value; }\n}",
+      "desc": "Allows source generators and partial classes to separate property/indexer declarations from implementations."
+    },
+    {
+      "id": "cs13-6",
+      "title": "allows ref struct generic constraint",
+      "code": "void Process<T>(T value) where T : allows ref struct\n{\n    // T can be Span<byte>, ReadOnlySpan<char>, etc.\n}",
+      "desc": "Permits ref struct types (such as Span<T>) to be passed as generic type arguments."
+    },
+    {
+      "id": "cs13-7",
+      "title": "OverloadResolutionPriorityAttribute",
+      "code": "[OverloadResolutionPriority(1)]\npublic static void Write(ReadOnlySpan<char> text) { /* preferred */ }\n\npublic static void Write(string text) { /* fallback */ }",
+      "desc": "Guides the compiler on which overload to prefer when multiple overloads are equally valid."
+    }
+  ]
+}

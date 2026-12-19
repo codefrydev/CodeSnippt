@@ -33,7 +33,7 @@ jobs:
       - name: Stage site assets
         run: |
           mkdir -p _site
-          cp index.html app.js styles.css snippets.json _site/
+          cp index.html app.js styles.css snippets.json robots.txt sitemap.xml favicon.svg _site/
 
       - uses: actions/upload-pages-artifact@v3
         with:

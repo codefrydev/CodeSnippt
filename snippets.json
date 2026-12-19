@@ -38,6 +38,132 @@
         "title": "Watch run",
         "code": "dotnet watch run",
         "desc": "Runs the app and auto-restarts on file changes."
+      },
+      {
+        "id": "net-7",
+        "title": "Build in Release mode",
+        "code": "dotnet build -c Release",
+        "desc": "Compiles the project or solution using the Release configuration."
+      },
+      {
+        "id": "net-8",
+        "title": "Publish self-contained app",
+        "code": "dotnet publish -c Release -r linux-x64 --self-contained true -o ./publish",
+        "desc": "Publishes a self-contained deployment bundle for a specific runtime identifier (RID)."
+      },
+      {
+        "id": "net-9",
+        "title": "Clean and restore solution",
+        "code": "dotnet clean && dotnet restore",
+        "desc": "Clears previous build outputs and restores NuGet packages."
+      },
+      {
+        "id": "net-10",
+        "title": "Manage user secrets",
+        "code": "dotnet user-secrets init\ndotnet user-secrets set \"ConnectionStrings:Default\" \"Server=...\"",
+        "desc": "Stores sensitive configuration values locally outside source control during development."
+      },
+      {
+        "id": "net-11",
+        "title": "Format code with dotnet format",
+        "code": "dotnet format",
+        "desc": "Applies .editorconfig and code-style formatting rules across the project or solution."
+      },
+      {
+        "id": "net-12",
+        "title": "Create solution and add project",
+        "code": "dotnet new sln -n MyApp\ndotnet sln add src/MyApp.Api/MyApp.Api.csproj",
+        "desc": "Creates a .sln file and links an existing project to it."
+      },
+      {
+        "id": "net-13",
+        "title": "Run a specific project with launch profile",
+        "code": "dotnet run --project src/MyApi/MyApi.csproj --launch-profile https",
+        "desc": "Runs a specific project from the solution root using a named profile from launchSettings.json."
+      },
+      {
+        "id": "net-14",
+        "title": "List templates and create console / test projects",
+        "code": "dotnet new list\ndotnet new console -n MyApp\ndotnet new xunit -n MyApp.Tests",
+        "desc": "Lists installed templates and scaffolds a console app or xUnit test project."
+      },
+      {
+        "id": "net-15",
+        "title": "Add or remove a project reference",
+        "code": "dotnet add src/MyApi/MyApi.csproj reference src/MyCore/MyCore.csproj\ndotnet remove src/MyApi/MyApi.csproj reference src/MyCore/MyCore.csproj",
+        "desc": "Links or unlinks a project-to-project dependency."
+      },
+      {
+        "id": "net-16",
+        "title": "List, update, or remove NuGet packages",
+        "code": "dotnet list package\ndotnet list package --outdated\ndotnet remove package Newtonsoft.Json",
+        "desc": "Inspects installed packages, checks for newer versions, or removes a package."
+      },
+      {
+        "id": "net-17",
+        "title": "Check for vulnerable NuGet packages",
+        "code": "dotnet list package --vulnerable --include-transitive",
+        "desc": "Scans direct and transitive dependencies for known security vulnerabilities."
+      },
+      {
+        "id": "net-18",
+        "title": "Install or update a global .NET tool",
+        "code": "dotnet tool install --global dotnet-ef\ndotnet tool update --global dotnet-ef\ndotnet tool list --global",
+        "desc": "Installs, updates, or lists global CLI tools such as dotnet-ef."
+      },
+      {
+        "id": "net-19",
+        "title": "Trust local HTTPS dev certificate",
+        "code": "dotnet dev-certs https --trust",
+        "desc": "Generates and trusts the ASP.NET Core localhost HTTPS development certificate."
+      },
+      {
+        "id": "net-20",
+        "title": "Filter unit tests by name or category",
+        "code": "dotnet test --filter \"FullyQualifiedName~UserServiceTests\"\ndotnet test --filter \"Category=Integration\"",
+        "desc": "Runs a subset of tests matching a class/method name or test trait."
+      },
+      {
+        "id": "net-21",
+        "title": "EF Core: Remove last unapplied migration",
+        "code": "dotnet ef migrations remove",
+        "desc": "Reverts and deletes the most recent Entity Framework Core migration before it is applied."
+      },
+      {
+        "id": "net-22",
+        "title": "EF Core: Generate idempotent SQL script",
+        "code": "dotnet ef migrations script --idempotent -o migrate.sql",
+        "desc": "Exports an idempotent SQL migration script safe to run against production databases."
+      },
+      {
+        "id": "net-23",
+        "title": "EF Core: Scaffold DbContext from database",
+        "code": "dotnet ef dbcontext scaffold \"Name=ConnectionStrings:Default\" Microsoft.EntityFrameworkCore.SqlServer -o Models",
+        "desc": "Reverse-engineers entity classes and a DbContext from an existing database."
+      },
+      {
+        "id": "net-24",
+        "title": "Pack and push a NuGet package",
+        "code": "dotnet pack -c Release -o ./nupkg\ndotnet nuget push ./nupkg/*.nupkg --api-key $NUGET_API_KEY --source https://api.nuget.org/v3/index.json",
+        "desc": "Builds a .nupkg archive and publishes it to NuGet.org or a private feed."
+      },
+      {
+        "id": "net-25",
+        "title": "Clear local NuGet caches",
+        "code": "dotnet nuget locals all --clear",
+        "desc": "Clears all local NuGet HTTP, global-packages, and temp caches."
+      },
+      {
+        "id": "net-26",
+        "title": "Inspect installed .NET SDKs and runtimes",
+        "code": "dotnet --info\ndotnet --list-sdks\ndotnet --list-runtimes",
+        "desc": "Displays environment details and all installed .NET SDK and runtime versions."
+      },
+      {
+        "id": "net-27",
+        "title": "Pin .NET SDK version with global.json",
+        "code": "dotnet new globaljson --sdk-version 9.0.100 --roll-forward latestFeature",
+        "desc": "Creates a global.json file to lock the .NET SDK version used by the repository."
       }
     ]
   },
@@ -104,6 +230,222 @@
         "title": "IHttpClientFactory: named client",
         "code": "HttpClient client = httpClientFactory.CreateClient(\"MyApi\");\n// Register in DI: builder.Services.AddHttpClient(\"MyApi\", c =>\n// {\n//     c.BaseAddress = new Uri(\"https://api.example.com/\");\n//     c.DefaultRequestHeaders.Add(\"Accept\", \"application/json\");\n// });",
         "desc": "Resolves a configured named HttpClient from IHttpClientFactory (typical in ASP.NET Core)."
+      },
+      {
+        "id": "cs-11",
+        "title": "Record type with nondestructive mutation",
+        "code": "public record UserDto(int Id, string Name, string Role);\n\nvar user = new UserDto(1, \"Ada\", \"User\");\nvar admin = user with { Role = \"Admin\" };",
+        "desc": "Defines an immutable reference type with value-based equality and creates a modified copy using 'with'."
+      },
+      {
+        "id": "cs-12",
+        "title": "Switch expression pattern matching",
+        "code": "string label = statusCode switch\n{\n    200 or 201 => \"Success\",\n    >= 400 and < 500 => \"Client Error\",\n    >= 500 => \"Server Error\",\n    _ => \"Other\"\n};",
+        "desc": "Maps values and ranges concisely using C# switch expressions and relational patterns."
+      },
+      {
+        "id": "cs-13",
+        "title": "LINQ: GroupBy and aggregate",
+        "code": "var totalsByCategory = orders\n    .GroupBy(o => o.Category)\n    .Select(g => new\n    {\n        Category = g.Key,\n        Count = g.Count(),\n        Total = g.Sum(x => x.Amount)\n    })\n    .OrderByDescending(x => x.Total)\n    .ToList();",
+        "desc": "Groups items by key and computes count and sum per group."
+      },
+      {
+        "id": "cs-14",
+        "title": "Dictionary: Safe lookup with TryGetValue",
+        "code": "if (cache.TryGetValue(key, out var value))\n{\n    return value;\n}\nreturn defaultValue;",
+        "desc": "Avoids double lookup and KeyNotFoundException when reading from a Dictionary."
+      },
+      {
+        "id": "cs-15",
+        "title": "StringBuilder for loop concatenation",
+        "code": "var sb = new StringBuilder();\nforeach (var item in items)\n{\n    sb.AppendLine($\"- {item}\");\n}\nstring result = sb.ToString();",
+        "desc": "Efficiently builds strings inside loops without allocating intermediate string instances."
+      },
+      {
+        "id": "cs-16",
+        "title": "Async method with CancellationToken",
+        "code": "public async Task<string> FetchDataAsync(CancellationToken ct = default)\n{\n    await Task.Delay(TimeSpan.FromSeconds(1), ct);\n    ct.ThrowIfCancellationRequested();\n    return \"done\";\n}",
+        "desc": "Propagates CancellationToken through async calls so work can be cancelled cleanly."
+      },
+      {
+        "id": "cs-17",
+        "title": "Run async tasks in parallel (Task.WhenAll)",
+        "code": "var tasks = urls.Select(url => httpClient.GetStringAsync(url));\nstring[] responses = await Task.WhenAll(tasks);",
+        "desc": "Awaits multiple independent async operations concurrently."
+      },
+      {
+        "id": "cs-18",
+        "title": "Parallel.ForEachAsync with max concurrency",
+        "code": "var options = new ParallelOptions { MaxDegreeOfParallelism = 4, CancellationToken = ct };\nawait Parallel.ForEachAsync(items, options, async (item, token) =>\n{\n    await ProcessItemAsync(item, token);\n});",
+        "desc": "Processes a collection asynchronously while bounding concurrent operations."
+      },
+      {
+        "id": "cs-19",
+        "title": "Raw string literal (C# 11+)",
+        "code": "string json = \"\"\"\n    {\n      \"name\": \"CodeSnippet\",\n      \"active\": true\n    }\n    \"\"\";",
+        "desc": "Writes multi-line strings with quotes and indentation without escaping backslashes or quotes."
+      },
+      {
+        "id": "cs-20",
+        "title": "Exception filter with try/catch",
+        "code": "try\n{\n    await CallExternalApiAsync();\n}\ncatch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.TooManyRequests)\n{\n    logger.LogWarning(ex, \"Rate limited by upstream API\");\n}",
+        "desc": "Catches an exception only when a specific condition is met using the 'when' filter."
+      },
+      {
+        "id": "cs-21",
+        "title": "Newtonsoft.Json: Serialize",
+        "code": "var settings = new JsonSerializerSettings\n{\n    ContractResolver = new CamelCasePropertyNamesContractResolver(),\n    Formatting = Formatting.Indented,\n    NullValueHandling = NullValueHandling.Ignore\n};\nstring json = JsonConvert.SerializeObject(person, settings);",
+        "desc": "Serializes an object to indented camelCase JSON using Newtonsoft.Json, omitting null properties."
+      },
+      {
+        "id": "cs-22",
+        "title": "Newtonsoft.Json: Deserialize",
+        "code": "Person? person = JsonConvert.DeserializeObject<Person>(json);\n\n// Or read fields dynamically with JObject\nJObject obj = JObject.Parse(json);\nstring? name = (string?)obj[\"name\"];",
+        "desc": "Deserializes JSON into a typed object or parses ad-hoc fields with JObject using Newtonsoft.Json."
+      },
+      {
+        "id": "cs-23",
+        "title": "System.Text.Json: Read dynamic JSON with JsonNode",
+        "code": "JsonNode? root = JsonNode.Parse(json);\nstring? name = root?[\"user\"]?[\"name\"]?.GetValue<string>();\nint count = root?[\"items\"]?.AsArray().Count ?? 0;",
+        "desc": "Navigates and reads JSON properties dynamically without defining a POCO class using System.Text.Json.Nodes."
+      },
+      {
+        "id": "cs-24",
+        "title": "HttpClient: GET and deserialize JSON",
+        "code": "UserDto? user = await httpClient.GetFromJsonAsync<UserDto>(\n    \"https://api.example.com/users/42\",\n    cancellationToken);",
+        "desc": "Sends a GET request and deserializes the JSON response directly into a type using System.Net.Http.Json."
+      },
+      {
+        "id": "cs-25",
+        "title": "HttpClient: PUT JSON",
+        "code": "var payload = new UpdateUserRequest(\"Ada\", \"Admin\");\nusing HttpResponseMessage response = await httpClient.PutAsJsonAsync(\n    \"https://api.example.com/users/42\",\n    payload,\n    cancellationToken);\nresponse.EnsureSuccessStatusCode();\nUserDto? updated = await response.Content.ReadFromJsonAsync<UserDto>(cancellationToken);",
+        "desc": "Sends a PUT request with a JSON body via PutAsJsonAsync and deserializes the updated resource."
+      },
+      {
+        "id": "cs-26",
+        "title": "HttpClient: PATCH JSON",
+        "code": "using var content = JsonContent.Create(new { Role = \"Editor\" });\nusing HttpResponseMessage response = await httpClient.PatchAsync(\n    \"https://api.example.com/users/42\",\n    content,\n    cancellationToken);\nresponse.EnsureSuccessStatusCode();",
+        "desc": "Sends a partial update via HTTP PATCH with a JSON payload."
+      },
+      {
+        "id": "cs-27",
+        "title": "HttpClient: DELETE request",
+        "code": "using HttpResponseMessage response = await httpClient.DeleteAsync(\n    \"https://api.example.com/users/42\",\n    cancellationToken);\nresponse.EnsureSuccessStatusCode();",
+        "desc": "Sends an HTTP DELETE request and throws if the status code is not 2xx."
+      },
+      {
+        "id": "cs-28",
+        "title": "HttpClient: POST form-urlencoded (OAuth / tokens)",
+        "code": "using var form = new FormUrlEncodedContent(new Dictionary<string, string>\n{\n    [\"grant_type\"] = \"client_credentials\",\n    [\"client_id\"] = clientId,\n    [\"client_secret\"] = clientSecret\n});\nusing HttpResponseMessage response = await httpClient.PostAsync(\"https://auth.example.com/token\", form);\nresponse.EnsureSuccessStatusCode();\nstring tokenJson = await response.Content.ReadAsStringAsync();",
+        "desc": "Sends application/x-www-form-urlencoded data, commonly used for OAuth2 token endpoints."
+      },
+      {
+        "id": "cs-29",
+        "title": "HttpClient: Upload file (multipart/form-data)",
+        "code": "using var form = new MultipartFormDataContent();\nawait using var fileStream = File.OpenRead(\"report.pdf\");\nusing var fileContent = new StreamContent(fileStream);\nfileContent.Headers.ContentType = new MediaTypeHeaderValue(\"application/pdf\");\nform.Add(fileContent, \"file\", \"report.pdf\");\n\nusing HttpResponseMessage response = await httpClient.PostAsync(\"https://api.example.com/upload\", form);\nresponse.EnsureSuccessStatusCode();",
+        "desc": "Uploads a file using MultipartFormDataContent and a streaming file body."
+      },
+      {
+        "id": "cs-30",
+        "title": "Source-generated Regex (.NET 7+)",
+        "code": "public static partial class Patterns\n{\n    [GeneratedRegex(@\"^[a-zA-Z0-9_-]{3,20}$\", RegexOptions.Compiled)]\n    public static partial Regex Username();\n}\n\nbool isValid = Patterns.Username().IsMatch(input);",
+        "desc": "Generates compile-time regex matching code with zero runtime reflection overhead."
+      },
+      {
+        "id": "cs-31",
+        "title": "BackgroundService worker",
+        "code": "public sealed class SyncWorker(ILogger<SyncWorker> logger) : BackgroundService\n{\n    protected override async Task ExecuteAsync(CancellationToken stoppingToken)\n    {\n        using var timer = new PeriodicTimer(TimeSpan.FromMinutes(5));\n        while (await timer.WaitForNextTickAsync(stoppingToken))\n        {\n            logger.LogInformation(\"Running periodic sync at {Time}\", DateTimeOffset.UtcNow);\n        }\n    }\n}",
+        "desc": "Runs a periodic background job in ASP.NET Core / Generic Host using PeriodicTimer."
+      },
+      {
+        "id": "cs-32",
+        "title": "Channel<T> producer/consumer queue",
+        "code": "var channel = Channel.CreateBounded<string>(new BoundedChannelOptions(100)\n{\n    FullMode = BoundedChannelFullMode.Wait\n});\n\n// Producer\nawait channel.Writer.WriteAsync(\"job-1\", ct);\nchannel.Writer.Complete();\n\n// Consumer\nawait foreach (var item in channel.Reader.ReadAllAsync(ct))\n{\n    await ProcessAsync(item, ct);\n}",
+        "desc": "Implements an async, thread-safe producer/consumer pipeline with backpressure."
+      },
+      {
+        "id": "cs-33",
+        "title": "Strongly-typed configuration (IOptions<T>)",
+        "code": "// Program.cs\nbuilder.Services.Configure<JwtOptions>(builder.Configuration.GetSection(\"Jwt\"));\n\n// Service\npublic sealed class AuthService(IOptions<JwtOptions> options)\n{\n    private readonly JwtOptions _jwt = options.Value;\n}",
+        "desc": "Binds a configuration section to a strongly-typed class and injects it via IOptions<T>."
+      },
+      {
+        "id": "cs-34",
+        "title": "SHA-256 hash as hex string",
+        "code": "byte[] bytes = Encoding.UTF8.GetBytes(input);\nbyte[] hash = SHA256.HashData(bytes);\nstring hex = Convert.ToHexStringLower(hash);",
+        "desc": "Computes a SHA-256 digest in one allocation-free call and formats it as lowercase hex (.NET 9+; use Convert.ToHexString(...).ToLowerInvariant() on older .NET)."
+      },
+      {
+        "id": "cs-35",
+        "title": "DateTimeOffset UTC & ISO 8601 format",
+        "code": "DateTimeOffset utcNow = DateTimeOffset.UtcNow;\nstring iso8601 = utcNow.ToString(\"O\");\nDateTimeOffset parsed = DateTimeOffset.Parse(iso8601, CultureInfo.InvariantCulture);",
+        "desc": "Formats and parses timestamps in round-trip ISO 8601 format with timezone offset."
+      },
+      {
+        "id": "cs-36",
+        "title": "LINQ: DistinctBy and Chunk",
+        "code": "var uniqueUsers = users.DistinctBy(u => u.Email).ToList();\nforeach (var batch in uniqueUsers.Chunk(50))\n{\n    await SaveBatchAsync(batch);\n}",
+        "desc": "Deduplicates by a key selector with DistinctBy and splits collections into fixed-size batches with Chunk."
+      },
+      {
+        "id": "cs-37",
+        "title": "Global exception handler (IExceptionHandler)",
+        "code": "public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IExceptionHandler\n{\n    public async ValueTask<bool> TryHandleAsync(HttpContext ctx, Exception ex, CancellationToken ct)\n    {\n        logger.LogError(ex, \"Unhandled exception\");\n        ctx.Response.StatusCode = StatusCodes.Status500InternalServerError;\n        await ctx.Response.WriteAsJsonAsync(new { error = \"Internal server error\" }, ct);\n        return true;\n    }\n}",
+        "desc": "Handles unhandled ASP.NET Core exceptions centrally using IExceptionHandler (.NET 8+)."
+      }
+    ]
+  },
+  {
+    "category": "Docker",
+    "iconKey": "Terminal",
+    "snippets": [
+      {
+        "id": "docker-1",
+        "title": "Build an image with a tag",
+        "code": "docker build -t myapp:latest .",
+        "desc": "Builds a Docker image from the Dockerfile in the current directory and tags it."
+      },
+      {
+        "id": "docker-2",
+        "title": "Run container in detached mode",
+        "code": "docker run -d --name myapp -p 8080:80 myapp:latest",
+        "desc": "Starts a container in the background and maps host port 8080 to container port 80."
+      },
+      {
+        "id": "docker-3",
+        "title": "List running and all containers",
+        "code": "docker ps -a",
+        "desc": "Displays all containers (running and stopped) with IDs, images, and ports."
+      },
+      {
+        "id": "docker-4",
+        "title": "Follow container logs",
+        "code": "docker logs -f --tail 100 myapp",
+        "desc": "Streams live logs from a container, starting with the last 100 lines."
+      },
+      {
+        "id": "docker-5",
+        "title": "Open interactive shell in container",
+        "code": "docker exec -it myapp /bin/sh",
+        "desc": "Attaches an interactive shell session inside a running container (use /bin/bash if available)."
+      },
+      {
+        "id": "docker-6",
+        "title": "Docker Compose up (build & detach)",
+        "code": "docker compose up -d --build",
+        "desc": "Rebuilds images if needed and starts all services defined in compose.yaml in the background."
+      },
+      {
+        "id": "docker-7",
+        "title": "Docker Compose down (with volumes)",
+        "code": "docker compose down -v",
+        "desc": "Stops and removes containers, networks, and named/anonymous volumes."
+      },
+      {
+        "id": "docker-8",
+        "title": "Clean up unused Docker resources",
+        "code": "docker system prune -af",
+        "desc": "Removes all stopped containers, unused networks, dangling images, and build cache."
       }
     ]
   },
@@ -188,6 +530,168 @@
         "title": "Multi-author commit script",
         "code": "#!/usr/bin/env bash\n# multi-author-commit.sh — commit staged changes with a random author identity\n\nset -euo pipefail\n\n# Add as many contributors as you want (name|email)\nAUTHORS=(\n  \"Alice|alice@users.noreply.github.com\"\n  \"Bob|bob@users.noreply.github.com\"\n  \"Carol|carol@users.noreply.github.com\"\n  \"Dave|dave@users.noreply.github.com\"\n  \"Eve|eve@users.noreply.github.com\"\n)\n\nCOMMIT_MSG=\"${1:-Update content}\"\n\n# Pick random author\nidx=$((RANDOM % ${#AUTHORS[@]}))\nentry=\"${AUTHORS[$idx]}\"\nname=\"${entry%%|*}\"\nemail=\"${entry##*|}\"\n\nif ! git diff --cached --quiet; then\n  git commit --author=\"${name} <${email}>\" -m \"${COMMIT_MSG}\"\n  echo \"Committed as: ${name} <${email}>\"\nelse\n  echo \"Nothing staged. Run: git add <files>\"\n  exit 1\nfi",
         "desc": "Bash script: picks a random author from AUTHORS and commits staged changes. Save as commit.sh and run after git add."
+      },
+      {
+        "id": "git-14",
+        "title": "Amend last commit",
+        "code": "git add .\ngit commit --amend --no-edit",
+        "desc": "Adds staged changes to the previous commit without changing its commit message."
+      },
+      {
+        "id": "git-15",
+        "title": "Interactive rebase last N commits",
+        "code": "git rebase -i HEAD~3",
+        "desc": "Opens an interactive editor to squash, reword, reorder, or drop the last 3 commits."
+      },
+      {
+        "id": "git-16",
+        "title": "Cherry-pick a commit",
+        "code": "git cherry-pick <commit-hash>",
+        "desc": "Applies a specific commit from another branch onto the current branch."
+      },
+      {
+        "id": "git-17",
+        "title": "Discard or unstage file changes",
+        "code": "git restore <file>\ngit restore --staged <file>",
+        "desc": "Discards unstaged working tree changes, or unstages a file without losing edits."
+      },
+      {
+        "id": "git-18",
+        "title": "Fetch and prune deleted branches",
+        "code": "git fetch --all --prune",
+        "desc": "Updates remote-tracking branches and removes stale references deleted on the remote."
+      },
+      {
+        "id": "git-19",
+        "title": "Pull with rebase",
+        "code": "git pull --rebase origin main",
+        "desc": "Fetches remote changes and replays your local commits on top of main for a linear history."
+      },
+      {
+        "id": "git-20",
+        "title": "List and pop a stash",
+        "code": "git stash list\ngit stash pop",
+        "desc": "Lists saved stashes and re-applies the most recent stash while removing it from the stack."
+      },
+      {
+        "id": "git-21",
+        "title": "Create and push an annotated tag",
+        "code": "git tag -a v1.0.0 -m \"Release v1.0.0\"\ngit push origin v1.0.0",
+        "desc": "Creates a release tag with a message and pushes it to origin."
+      },
+      {
+        "id": "git-22",
+        "title": "Search commit history for a string",
+        "code": "git log -S \"searchTerm\" --oneline",
+        "desc": "Finds commits that added or removed occurrences of the given string."
+      },
+      {
+        "id": "git-23",
+        "title": "Remove untracked files and folders",
+        "code": "git clean -fdn   # dry run first\ngit clean -fd    # delete untracked files & directories",
+        "desc": "Previews (-n) and removes untracked files and directories from the working tree."
+      }
+    ]
+  },
+  {
+    "category": "Linux & Server",
+    "iconKey": "Terminal",
+    "snippets": [
+      {
+        "id": "srv-1",
+        "title": "Manage systemd service",
+        "code": "sudo systemctl status nginx\nsudo systemctl restart nginx\nsudo systemctl enable --now nginx",
+        "desc": "Checks status, restarts, or enables a service to start automatically on boot."
+      },
+      {
+        "id": "srv-2",
+        "title": "View service logs with journalctl",
+        "code": "sudo journalctl -u nginx -f --since \"1 hour ago\"",
+        "desc": "Follows systemd logs for a specific unit from the last hour."
+      },
+      {
+        "id": "srv-3",
+        "title": "List listening ports and processes",
+        "code": "sudo ss -tulnp",
+        "desc": "Shows all listening TCP/UDP sockets along with their numeric ports and owning processes."
+      },
+      {
+        "id": "srv-4",
+        "title": "Check disk space and memory",
+        "code": "df -h\nfree -h",
+        "desc": "Displays mounted filesystem disk usage and RAM/swap usage in human-readable units."
+      },
+      {
+        "id": "srv-5",
+        "title": "Top memory-consuming processes",
+        "code": "ps aux --sort=-%mem | head -n 15",
+        "desc": "Lists the top 15 processes sorted by memory consumption (use -%cpu for CPU)."
+      },
+      {
+        "id": "srv-6",
+        "title": "Manage firewall with UFW",
+        "code": "sudo ufw status numbered\nsudo ufw allow 443/tcp\nsudo ufw reload",
+        "desc": "Lists active firewall rules and opens TCP port 443."
+      },
+      {
+        "id": "srv-7",
+        "title": "Set ownership and permissions",
+        "code": "sudo chown -R www-data:www-data /var/www/myapp\nsudo chmod -R 750 /var/www/myapp",
+        "desc": "Recursively sets owner/group and directory/file permissions for a web app."
+      },
+      {
+        "id": "srv-8",
+        "title": "Test and reload Nginx",
+        "code": "sudo nginx -t && sudo systemctl reload nginx",
+        "desc": "Validates Nginx configuration syntax before applying a zero-downtime reload."
+      },
+      {
+        "id": "srv-9",
+        "title": "Inspect HTTP headers and redirects",
+        "code": "curl -IL https://example.com",
+        "desc": "Fetches HTTP response headers (-I) while following redirects (-L)."
+      },
+      {
+        "id": "srv-10",
+        "title": "DNS lookup with dig",
+        "code": "dig +short A example.com\ndig +short MX example.com",
+        "desc": "Queries DNS A or MX records concisely."
+      },
+      {
+        "id": "srv-11",
+        "title": "Issue or renew SSL certificate (Certbot)",
+        "code": "sudo certbot --nginx -d example.com -d www.example.com\nsudo certbot renew --dry-run",
+        "desc": "Provisions a Let's Encrypt TLS certificate for Nginx and tests automatic renewal."
+      },
+      {
+        "id": "srv-12",
+        "title": "Persistent terminal session with tmux",
+        "code": "tmux new -s deploy\ntmux ls\ntmux attach -t deploy",
+        "desc": "Runs long-lived server tasks that survive SSH disconnects (detach with Ctrl+B, then D)."
+      },
+      {
+        "id": "srv-13",
+        "title": "Run background process with nohup",
+        "code": "nohup ./myapp > app.log 2>&1 &",
+        "desc": "Starts a process detached from the terminal, redirecting stdout and stderr to app.log."
+      },
+      {
+        "id": "srv-14",
+        "title": "Atomic symlink switch (zero-downtime deploy)",
+        "code": "ln -sfn /var/www/releases/v2 /var/www/current",
+        "desc": "Updates the 'current' symlink atomically to point to a new release directory."
+      },
+      {
+        "id": "srv-15",
+        "title": "Edit and list cron jobs",
+        "code": "crontab -l\ncrontab -e",
+        "desc": "Lists or edits scheduled recurring cron jobs for the current user."
+      },
+      {
+        "id": "srv-16",
+        "title": "Update system packages (Debian/Ubuntu)",
+        "code": "sudo apt update && sudo apt upgrade -y",
+        "desc": "Refreshes package lists and installs available upgrades."
       }
     ]
   },
@@ -236,6 +740,126 @@
         "title": "Create venv (Windows)",
         "code": "python -m venv .venv\n.venv\\Scripts\\activate",
         "desc": "Creates and activates a virtual environment on Windows (PowerShell/CMD)."
+      },
+      {
+        "id": "py-8",
+        "title": "Start a local HTTP file server",
+        "code": "python3 -m http.server 8000",
+        "desc": "Serves the current directory over HTTP on port 8000 for quick local testing."
+      },
+      {
+        "id": "py-9",
+        "title": "Pretty-print JSON from stdin or file",
+        "code": "python3 -m json.tool data.json",
+        "desc": "Validates and formats a JSON file with indentation using Python's built-in module."
+      },
+      {
+        "id": "py-10",
+        "title": "List outdated pip packages",
+        "code": "pip list --outdated",
+        "desc": "Shows installed packages that have newer versions available."
+      },
+      {
+        "id": "py-11",
+        "title": "Install package in editable mode",
+        "code": "pip install -e \".[dev]\"",
+        "desc": "Installs a local package with optional dev dependencies in editable mode."
+      }
+    ]
+  },
+  {
+    "category": "Shell",
+    "iconKey": "Terminal",
+    "snippets": [
+      {
+        "id": "sh-1",
+        "title": "Find and kill process on a port",
+        "code": "lsof -ti :8080 | xargs kill -9",
+        "desc": "Finds the PID listening on port 8080 and force-kills it (macOS/Linux)."
+      },
+      {
+        "id": "sh-2",
+        "title": "Recursive text search with line numbers",
+        "code": "grep -rn \"searchTerm\" ./src",
+        "desc": "Recursively searches for a string inside ./src and prints matching filenames and line numbers."
+      },
+      {
+        "id": "sh-3",
+        "title": "Find files by name",
+        "code": "find . -type f -name \"*.json\"",
+        "desc": "Recursively lists all .json files under the current directory."
+      },
+      {
+        "id": "sh-4",
+        "title": "Create and extract tar.gz archive",
+        "code": "tar -czvf archive.tar.gz ./folder\ntar -xzvf archive.tar.gz",
+        "desc": "Compresses a folder into a .tar.gz archive, or extracts an existing one."
+      },
+      {
+        "id": "sh-5",
+        "title": "POST JSON with curl",
+        "code": "curl -X POST https://api.example.com/items \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $TOKEN\" \\\n  -d '{\"name\":\"Ada\",\"role\":\"dev\"}'",
+        "desc": "Sends an HTTP POST request with a JSON payload and Bearer token."
+      },
+      {
+        "id": "sh-6",
+        "title": "Disk usage summary by folder",
+        "code": "du -sh * | sort -h",
+        "desc": "Displays human-readable sizes of items in the current directory sorted by size."
+      },
+      {
+        "id": "sh-7",
+        "title": "Watch log file in real time",
+        "code": "tail -f /var/log/app.log",
+        "desc": "Streams new lines appended to a log file as they are written."
+      },
+      {
+        "id": "sh-8",
+        "title": "Generate Ed25519 SSH key",
+        "code": "ssh-keygen -t ed25519 -C \"you@example.com\"",
+        "desc": "Creates a modern Ed25519 SSH key pair for Git and server authentication."
+      },
+      {
+        "id": "sh-9",
+        "title": "Move or rename files and folders (mv)",
+        "code": "mv oldname.txt newname.txt\nmv -i file.txt /path/to/destination/",
+        "desc": "Renames a file/directory or moves it to another path (-i prompts before overwriting)."
+      },
+      {
+        "id": "sh-10",
+        "title": "Copy files and directories (cp)",
+        "code": "cp file.txt file.bak\ncp -r ./src ./src-backup",
+        "desc": "Copies a file, or recursively (-r) copies an entire directory."
+      },
+      {
+        "id": "sh-11",
+        "title": "Vim essential commands",
+        "code": "vim file.txt\n# i          -> Enter Insert mode\n# Esc        -> Return to Normal mode\n# :w         -> Save file\n# :wq or :x  -> Save and quit\n# :q!        -> Quit without saving\n# /text      -> Search forward (n for next)",
+        "desc": "Quick reference for opening, editing, searching, saving, and exiting in Vim."
+      },
+      {
+        "id": "sh-12",
+        "title": "Nano essential shortcuts",
+        "code": "nano -l file.txt\n# Ctrl+O -> Save (press Enter to confirm)\n# Ctrl+X -> Exit Nano\n# Ctrl+W -> Search text\n# Ctrl+K -> Cut current line\n# Ctrl+U -> Paste cut line",
+        "desc": "Opens a file in Nano with line numbers (-l) and lists the most common editing shortcuts."
+      },
+      {
+        "id": "sh-13",
+        "title": "Regex metacharacters cheat sheet",
+        "code": "^      Start of line/string        $      End of line/string\n.      Any single char             \\      Escape special char (\\., \\d, \\w, \\s)\n*      0 or more                   +      1 or more\n?      0 or 1 (optional / lazy)    |      OR (alternation: foo|bar)\n{n,m}  Repeat n to m times         [abc]  Character class ([^abc] = not)\n( )    Capture group               (?: )  Non-capturing group",
+        "desc": "Quick reference for ^ $ . * + ? { } [ ] \\ | ( ) used in Vim, Nano, grep -E, C#, and Python."
+      },
+      {
+        "id": "sh-14",
+        "title": "Vim line navigation & regex replace",
+        "code": "# Navigation:\n# ^  -> First non-blank char    0  -> Column 0 (line start)\n# $  -> End of line             %  -> Jump matching (), [], {}\n# gg -> Top of file             G  -> Bottom of file\n\n# Regex search & replace (\\v = very magic, no escaping + ? () | {}):\n/\\v(foo|bar)+\\d{2,4}\n:%s/\\vold/new/gc",
+        "desc": "Vim shortcuts for ^, $, matching brackets %, and \\v regex search/replace with confirmation (c)."
+      },
+      {
+        "id": "sh-15",
+        "title": "Nano navigation & regex search/replace",
+        "code": "# Navigation:\n# Ctrl+A -> Start of line       Ctrl+E -> End of line\n# Ctrl+_ -> Go to line,column   Alt+\\  -> Top of file (Alt+/ = bottom)\n\n# Regex search & replace:\n# Ctrl+W -> Alt+R   (toggle Regular Expression mode)\n# Ctrl+\\ -> Alt+R   (regex search and replace)",
+        "desc": "Nano shortcuts for jumping to line start/end and toggling regex mode (Alt+R) in search/replace."
       }
     ]
   },
@@ -248,6 +872,126 @@
         "title": "Find Duplicate Rows",
         "code": "SELECT Name, COUNT(*)\nFROM Users\nGROUP BY Name\nHAVING COUNT(*) > 1;",
         "desc": "Finds users with identical names using GROUP BY."
+      },
+      {
+        "id": "sql-2",
+        "title": "INNER JOIN and LEFT JOIN",
+        "code": "SELECT u.Id, u.Name, o.OrderId, o.Total\nFROM Users u\nLEFT JOIN Orders o ON o.UserId = u.Id\nORDER BY u.Name;",
+        "desc": "Returns all users and their matching orders (NULL if a user has no orders). Use INNER JOIN to return only users with orders."
+      },
+      {
+        "id": "sql-3",
+        "title": "Common Table Expression (CTE)",
+        "code": "WITH ActiveUsers AS (\n    SELECT Id, Name, CreatedAt\n    FROM Users\n    WHERE IsActive = 1\n)\nSELECT Id, Name\nFROM ActiveUsers\nORDER BY CreatedAt DESC;",
+        "desc": "Defines a readable temporary named result set using WITH for complex queries."
+      },
+      {
+        "id": "sql-4",
+        "title": "Top N per group (ROW_NUMBER)",
+        "code": "WITH Ranked AS (\n    SELECT *,\n           ROW_NUMBER() OVER (PARTITION BY DepartmentId ORDER BY Salary DESC) AS rn\n    FROM Employees\n)\nSELECT Id, Name, DepartmentId, Salary\nFROM Ranked\nWHERE rn <= 3;",
+        "desc": "Uses ROW_NUMBER() with PARTITION BY to get the top 3 highest-paid employees per department."
+      },
+      {
+        "id": "sql-5",
+        "title": "Conditional aggregation (CASE WHEN)",
+        "code": "SELECT\n    COUNT(*) AS TotalOrders,\n    SUM(CASE WHEN Status = 'Paid' THEN 1 ELSE 0 END) AS PaidOrders,\n    SUM(CASE WHEN Status = 'Pending' THEN Amount ELSE 0 END) AS PendingAmount\nFROM Orders;",
+        "desc": "Computes multiple conditional counts and sums in a single table scan."
+      },
+      {
+        "id": "sql-6",
+        "title": "UPSERT (PostgreSQL / SQLite)",
+        "code": "INSERT INTO Users (Email, Name, UpdatedAt)\nVALUES ('ada@example.com', 'Ada', CURRENT_TIMESTAMP)\nON CONFLICT (Email)\nDO UPDATE SET\n    Name = EXCLUDED.Name,\n    UpdatedAt = EXCLUDED.UpdatedAt;",
+        "desc": "Inserts a row or updates it if a conflict occurs on a unique key."
+      },
+      {
+        "id": "sql-7",
+        "title": "UPDATE with JOIN",
+        "code": "UPDATE o\nSET o.Discount = 0.10\nFROM Orders o\nINNER JOIN Users u ON u.Id = o.UserId\nWHERE u.Tier = 'VIP';",
+        "desc": "Updates rows in one table based on matching values in another table (SQL Server / T-SQL syntax)."
+      },
+      {
+        "id": "sql-8",
+        "title": "Delete duplicate rows (keep latest)",
+        "code": "WITH Duplicates AS (\n    SELECT Id,\n           ROW_NUMBER() OVER (PARTITION BY Email ORDER BY CreatedAt DESC) AS rn\n    FROM Users\n)\nDELETE FROM Users\nWHERE Id IN (SELECT Id FROM Duplicates WHERE rn > 1);",
+        "desc": "Removes duplicate records while keeping the most recent row per Email."
+      },
+      {
+        "id": "sql-9",
+        "title": "Pagination (OFFSET / FETCH)",
+        "code": "SELECT Id, Name, CreatedAt\nFROM Users\nORDER BY CreatedAt DESC\nOFFSET 20 ROWS FETCH NEXT 10 ROWS ONLY;",
+        "desc": "Fetches page 3 (10 rows per page) using standard SQL OFFSET/FETCH (or LIMIT 10 OFFSET 20 in Postgres/MySQL)."
+      },
+      {
+        "id": "sql-10",
+        "title": "Safe null & divide-by-zero (COALESCE / NULLIF)",
+        "code": "SELECT\n    COALESCE(DisplayName, Username, 'Anonymous') AS Label,\n    Total / NULLIF(ItemCount, 0) AS AvgPrice\nFROM Products;",
+        "desc": "Provides fallback values with COALESCE and prevents division by zero using NULLIF."
+      },
+      {
+        "id": "sql-11",
+        "title": "Create composite index",
+        "code": "CREATE INDEX IX_Orders_UserId_CreatedAt\nON Orders (UserId, CreatedAt DESC);",
+        "desc": "Creates a multi-column index to speed up user order lookups sorted by date."
+      },
+      {
+        "id": "sql-12",
+        "title": "Filter with EXISTS",
+        "code": "SELECT u.Id, u.Name\nFROM Users u\nWHERE EXISTS (\n    SELECT 1\n    FROM Orders o\n    WHERE o.UserId = u.Id AND o.Total > 100\n);",
+        "desc": "Checks for the existence of related rows efficiently without multiplying result rows."
+      }
+    ]
+  },
+  {
+    "category": "SSH",
+    "iconKey": "Terminal",
+    "snippets": [
+      {
+        "id": "ssh-1",
+        "title": "Connect with key and custom port",
+        "code": "ssh -i ~/.ssh/id_ed25519 -p 2222 user@server.example.com",
+        "desc": "Connects to a remote host using a specific private key and non-default SSH port."
+      },
+      {
+        "id": "ssh-2",
+        "title": "Copy SSH public key to server",
+        "code": "ssh-copy-id -i ~/.ssh/id_ed25519.pub user@server.example.com",
+        "desc": "Appends your local public key to the remote user's ~/.ssh/authorized_keys for passwordless login."
+      },
+      {
+        "id": "ssh-3",
+        "title": "Local port forwarding (SSH tunnel)",
+        "code": "ssh -L 5432:localhost:5432 -N user@server.example.com",
+        "desc": "Forwards local port 5432 to port 5432 on the remote server without opening a remote shell."
+      },
+      {
+        "id": "ssh-4",
+        "title": "SOCKS5 proxy tunnel",
+        "code": "ssh -D 1080 -q -C -N user@server.example.com",
+        "desc": "Starts a compressed (-C), quiet (-q) SOCKS5 proxy on localhost:1080 through the SSH server."
+      },
+      {
+        "id": "ssh-5",
+        "title": "Copy files with scp",
+        "code": "scp -P 22 -r ./dist user@server.example.com:/var/www/myapp",
+        "desc": "Securely copies a local file or directory (-r) to a remote server over SSH."
+      },
+      {
+        "id": "ssh-6",
+        "title": "Sync files with rsync over SSH",
+        "code": "rsync -avz --delete --progress -e \"ssh -p 22\" ./dist/ user@server.example.com:/var/www/myapp/",
+        "desc": "Incrementally syncs local files to a remote directory, transferring only changes."
+      },
+      {
+        "id": "ssh-7",
+        "title": "Run a single command on remote server",
+        "code": "ssh user@server.example.com \"sudo systemctl status nginx --no-pager\"",
+        "desc": "Executes a command on the remote host and exits immediately."
+      },
+      {
+        "id": "ssh-8",
+        "title": "SSH config host alias (~/.ssh/config)",
+        "code": "Host prod-api\n    HostName 203.0.113.10\n    User deploy\n    Port 22\n    IdentityFile ~/.ssh/id_ed25519\n    ServerAliveInterval 60",
+        "desc": "Defines a short alias so you can connect with 'ssh prod-api' and keep idle sessions alive."
       }
     ]
   },

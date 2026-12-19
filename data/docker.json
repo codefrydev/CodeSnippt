@@ -1,0 +1,54 @@
+{
+  "category": "Docker",
+  "iconKey": "Terminal",
+  "snippets": [
+    {
+      "id": "docker-1",
+      "title": "Build an image with a tag",
+      "code": "docker build -t myapp:latest .",
+      "desc": "Builds a Docker image from the Dockerfile in the current directory and tags it."
+    },
+    {
+      "id": "docker-2",
+      "title": "Run container in detached mode",
+      "code": "docker run -d --name myapp -p 8080:80 myapp:latest",
+      "desc": "Starts a container in the background and maps host port 8080 to container port 80."
+    },
+    {
+      "id": "docker-3",
+      "title": "List running and all containers",
+      "code": "docker ps -a",
+      "desc": "Displays all containers (running and stopped) with IDs, images, and ports."
+    },
+    {
+      "id": "docker-4",
+      "title": "Follow container logs",
+      "code": "docker logs -f --tail 100 myapp",
+      "desc": "Streams live logs from a container, starting with the last 100 lines."
+    },
+    {
+      "id": "docker-5",
+      "title": "Open interactive shell in container",
+      "code": "docker exec -it myapp /bin/sh",
+      "desc": "Attaches an interactive shell session inside a running container (use /bin/bash if available)."
+    },
+    {
+      "id": "docker-6",
+      "title": "Docker Compose up (build & detach)",
+      "code": "docker compose up -d --build",
+      "desc": "Rebuilds images if needed and starts all services defined in compose.yaml in the background."
+    },
+    {
+      "id": "docker-7",
+      "title": "Docker Compose down (with volumes)",
+      "code": "docker compose down -v",
+      "desc": "Stops and removes containers, networks, and named/anonymous volumes."
+    },
+    {
+      "id": "docker-8",
+      "title": "Clean up unused Docker resources",
+      "code": "docker system prune -af",
+      "desc": "Removes all stopped containers, unused networks, dangling images, and build cache."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "category": "Shell",
+  "iconKey": "Terminal",
+  "snippets": [
+    {
+      "id": "sh-1",
+      "title": "Find and kill process on a port",
+      "code": "lsof -ti :8080 | xargs kill -9",
+      "desc": "Finds the PID listening on port 8080 and force-kills it (macOS/Linux)."
+    },
+    {
+      "id": "sh-2",
+      "title": "Recursive text search with line numbers",
+      "code": "grep -rn \"searchTerm\" ./src",
+      "desc": "Recursively searches for a string inside ./src and prints matching filenames and line numbers."
+    },
+    {
+      "id": "sh-3",
+      "title": "Find files by name",
+      "code": "find . -type f -name \"*.json\"",
+      "desc": "Recursively lists all .json files under the current directory."
+    },
+    {
+      "id": "sh-4",
+      "title": "Create and extract tar.gz archive",
+      "code": "tar -czvf archive.tar.gz ./folder\ntar -xzvf archive.tar.gz",
+      "desc": "Compresses a folder into a .tar.gz archive, or extracts an existing one."
+    },
+    {
+      "id": "sh-5",
+      "title": "POST JSON with curl",
+      "code": "curl -X POST https://api.example.com/items \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $TOKEN\" \\\n  -d '{\"name\":\"Ada\",\"role\":\"dev\"}'",
+      "desc": "Sends an HTTP POST request with a JSON payload and Bearer token."
+    },
+    {
+      "id": "sh-6",
+      "title": "Disk usage summary by folder",
+      "code": "du -sh * | sort -h",
+      "desc": "Displays human-readable sizes of items in the current directory sorted by size."
+    },
+    {
+      "id": "sh-7",
+      "title": "Watch log file in real time",
+      "code": "tail -f /var/log/app.log",
+      "desc": "Streams new lines appended to a log file as they are written."
+    },
+    {
+      "id": "sh-8",
+      "title": "Generate Ed25519 SSH key",
+      "code": "ssh-keygen -t ed25519 -C \"you@example.com\"",
+      "desc": "Creates a modern Ed25519 SSH key pair for Git and server authentication."
+    },
+    {
+      "id": "sh-9",
+      "title": "Move or rename files and folders (mv)",
+      "code": "mv oldname.txt newname.txt\nmv -i file.txt /path/to/destination/",
+      "desc": "Renames a file/directory or moves it to another path (-i prompts before overwriting)."
+    },
+    {
+      "id": "sh-10",
+      "title": "Copy files and directories (cp)",
+      "code": "cp file.txt file.bak\ncp -r ./src ./src-backup",
+      "desc": "Copies a file, or recursively (-r) copies an entire directory."
+    },
+    {
+      "id": "sh-11",
+      "title": "Vim essential commands",
+      "code": "vim file.txt\n# i          -> Enter Insert mode\n# Esc        -> Return to Normal mode\n# :w         -> Save file\n# :wq or :x  -> Save and quit\n# :q!        -> Quit without saving\n# /text      -> Search forward (n for next)",
+      "desc": "Quick reference for opening, editing, searching, saving, and exiting in Vim."
+    },
+    {
+      "id": "sh-12",
+      "title": "Nano essential shortcuts",
+      "code": "nano -l file.txt\n# Ctrl+O -> Save (press Enter to confirm)\n# Ctrl+X -> Exit Nano\n# Ctrl+W -> Search text\n# Ctrl+K -> Cut current line\n# Ctrl+U -> Paste cut line",
+      "desc": "Opens a file in Nano with line numbers (-l) and lists the most common editing shortcuts."
+    },
+    {
+      "id": "sh-13",
+      "title": "Regex metacharacters cheat sheet",
+      "code": "^      Start of line/string        $      End of line/string\n.      Any single char             \\      Escape special char (\\., \\d, \\w, \\s)\n*      0 or more                   +      1 or more\n?      0 or 1 (optional / lazy)    |      OR (alternation: foo|bar)\n{n,m}  Repeat n to m times         [abc]  Character class ([^abc] = not)\n( )    Capture group               (?: )  Non-capturing group",
+      "desc": "Quick reference for ^ $ . * + ? { } [ ] \\ | ( ) used in Vim, Nano, grep -E, C#, and Python."
+    },
+    {
+      "id": "sh-14",
+      "title": "Vim line navigation & regex replace",
+      "code": "# Navigation:\n# ^  -> First non-blank char    0  -> Column 0 (line start)\n# $  -> End of line             %  -> Jump matching (), [], {}\n# gg -> Top of file             G  -> Bottom of file\n\n# Regex search & replace (\\v = very magic, no escaping + ? () | {}):\n/\\v(foo|bar)+\\d{2,4}\n:%s/\\vold/new/gc",
+      "desc": "Vim shortcuts for ^, $, matching brackets %, and \\v regex search/replace with confirmation (c)."
+    },
+    {
+      "id": "sh-15",
+      "title": "Nano navigation & regex search/replace",
+      "code": "# Navigation:\n# Ctrl+A -> Start of line       Ctrl+E -> End of line\n# Ctrl+_ -> Go to line,column   Alt+\\  -> Top of file (Alt+/ = bottom)\n\n# Regex search & replace:\n# Ctrl+W -> Alt+R   (toggle Regular Expression mode)\n# Ctrl+\\ -> Alt+R   (regex search and replace)",
+      "desc": "Nano shortcuts for jumping to line start/end and toggling regex mode (Alt+R) in search/replace."
+    }
+  ]
+}

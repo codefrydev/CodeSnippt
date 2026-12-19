@@ -7,6 +7,72 @@
       "title": "Find Duplicate Rows",
       "code": "SELECT Name, COUNT(*)\nFROM Users\nGROUP BY Name\nHAVING COUNT(*) > 1;",
       "desc": "Finds users with identical names using GROUP BY."
+    },
+    {
+      "id": "sql-2",
+      "title": "INNER JOIN and LEFT JOIN",
+      "code": "SELECT u.Id, u.Name, o.OrderId, o.Total\nFROM Users u\nLEFT JOIN Orders o ON o.UserId = u.Id\nORDER BY u.Name;",
+      "desc": "Returns all users and their matching orders (NULL if a user has no orders). Use INNER JOIN to return only users with orders."
+    },
+    {
+      "id": "sql-3",
+      "title": "Common Table Expression (CTE)",
+      "code": "WITH ActiveUsers AS (\n    SELECT Id, Name, CreatedAt\n    FROM Users\n    WHERE IsActive = 1\n)\nSELECT Id, Name\nFROM ActiveUsers\nORDER BY CreatedAt DESC;",
+      "desc": "Defines a readable temporary named result set using WITH for complex queries."
+    },
+    {
+      "id": "sql-4",
+      "title": "Top N per group (ROW_NUMBER)",
+      "code": "WITH Ranked AS (\n    SELECT *,\n           ROW_NUMBER() OVER (PARTITION BY DepartmentId ORDER BY Salary DESC) AS rn\n    FROM Employees\n)\nSELECT Id, Name, DepartmentId, Salary\nFROM Ranked\nWHERE rn <= 3;",
+      "desc": "Uses ROW_NUMBER() with PARTITION BY to get the top 3 highest-paid employees per department."
+    },
+    {
+      "id": "sql-5",
+      "title": "Conditional aggregation (CASE WHEN)",
+      "code": "SELECT\n    COUNT(*) AS TotalOrders,\n    SUM(CASE WHEN Status = 'Paid' THEN 1 ELSE 0 END) AS PaidOrders,\n    SUM(CASE WHEN Status = 'Pending' THEN Amount ELSE 0 END) AS PendingAmount\nFROM Orders;",
+      "desc": "Computes multiple conditional counts and sums in a single table scan."
+    },
+    {
+      "id": "sql-6",
+      "title": "UPSERT (PostgreSQL / SQLite)",
+      "code": "INSERT INTO Users (Email, Name, UpdatedAt)\nVALUES ('ada@example.com', 'Ada', CURRENT_TIMESTAMP)\nON CONFLICT (Email)\nDO UPDATE SET\n    Name = EXCLUDED.Name,\n    UpdatedAt = EXCLUDED.UpdatedAt;",
+      "desc": "Inserts a row or updates it if a conflict occurs on a unique key."
+    },
+    {
+      "id": "sql-7",
+      "title": "UPDATE with JOIN",
+      "code": "UPDATE o\nSET o.Discount = 0.10\nFROM Orders o\nINNER JOIN Users u ON u.Id = o.UserId\nWHERE u.Tier = 'VIP';",
+      "desc": "Updates rows in one table based on matching values in another table (SQL Server / T-SQL syntax)."
+    },
+    {
+      "id": "sql-8",
+      "title": "Delete duplicate rows (keep latest)",
+      "code": "WITH Duplicates AS (\n    SELECT Id,\n           ROW_NUMBER() OVER (PARTITION BY Email ORDER BY CreatedAt DESC) AS rn\n    FROM Users\n)\nDELETE FROM Users\nWHERE Id IN (SELECT Id FROM Duplicates WHERE rn > 1);",
+      "desc": "Removes duplicate records while keeping the most recent row per Email."
+    },
+    {
+      "id": "sql-9",
+      "title": "Pagination (OFFSET / FETCH)",
+      "code": "SELECT Id, Name, CreatedAt\nFROM Users\nORDER BY CreatedAt DESC\nOFFSET 20 ROWS FETCH NEXT 10 ROWS ONLY;",
+      "desc": "Fetches page 3 (10 rows per page) using standard SQL OFFSET/FETCH (or LIMIT 10 OFFSET 20 in Postgres/MySQL)."
+    },
+    {
+      "id": "sql-10",
+      "title": "Safe null & divide-by-zero (COALESCE / NULLIF)",
+      "code": "SELECT\n    COALESCE(DisplayName, Username, 'Anonymous') AS Label,\n    Total / NULLIF(ItemCount, 0) AS AvgPrice\nFROM Products;",
+      "desc": "Provides fallback values with COALESCE and prevents division by zero using NULLIF."
+    },
+    {
+      "id": "sql-11",
+      "title": "Create composite index",
+      "code": "CREATE INDEX IX_Orders_UserId_CreatedAt\nON Orders (UserId, CreatedAt DESC);",
+      "desc": "Creates a multi-column index to speed up user order lookups sorted by date."
+    },
+    {
+      "id": "sql-12",
+      "title": "Filter with EXISTS",
+      "code": "SELECT u.Id, u.Name\nFROM Users u\nWHERE EXISTS (\n    SELECT 1\n    FROM Orders o\n    WHERE o.UserId = u.Id AND o.Total > 100\n);",
+      "desc": "Checks for the existence of related rows efficiently without multiplying result rows."
     }
   ]
 }

@@ -43,6 +43,30 @@
       "title": "Create venv (Windows)",
       "code": "python -m venv .venv\n.venv\\Scripts\\activate",
       "desc": "Creates and activates a virtual environment on Windows (PowerShell/CMD)."
+    },
+    {
+      "id": "py-8",
+      "title": "Start a local HTTP file server",
+      "code": "python3 -m http.server 8000",
+      "desc": "Serves the current directory over HTTP on port 8000 for quick local testing."
+    },
+    {
+      "id": "py-9",
+      "title": "Pretty-print JSON from stdin or file",
+      "code": "python3 -m json.tool data.json",
+      "desc": "Validates and formats a JSON file with indentation using Python's built-in module."
+    },
+    {
+      "id": "py-10",
+      "title": "List outdated pip packages",
+      "code": "pip list --outdated",
+      "desc": "Shows installed packages that have newer versions available."
+    },
+    {
+      "id": "py-11",
+      "title": "Install package in editable mode",
+      "code": "pip install -e \".[dev]\"",
+      "desc": "Installs a local package with optional dev dependencies in editable mode."
     }
   ]
 }

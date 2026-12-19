@@ -1,0 +1,102 @@
+{
+  "category": "Linux & Server",
+  "iconKey": "Terminal",
+  "snippets": [
+    {
+      "id": "srv-1",
+      "title": "Manage systemd service",
+      "code": "sudo systemctl status nginx\nsudo systemctl restart nginx\nsudo systemctl enable --now nginx",
+      "desc": "Checks status, restarts, or enables a service to start automatically on boot."
+    },
+    {
+      "id": "srv-2",
+      "title": "View service logs with journalctl",
+      "code": "sudo journalctl -u nginx -f --since \"1 hour ago\"",
+      "desc": "Follows systemd logs for a specific unit from the last hour."
+    },
+    {
+      "id": "srv-3",
+      "title": "List listening ports and processes",
+      "code": "sudo ss -tulnp",
+      "desc": "Shows all listening TCP/UDP sockets along with their numeric ports and owning processes."
+    },
+    {
+      "id": "srv-4",
+      "title": "Check disk space and memory",
+      "code": "df -h\nfree -h",
+      "desc": "Displays mounted filesystem disk usage and RAM/swap usage in human-readable units."
+    },
+    {
+      "id": "srv-5",
+      "title": "Top memory-consuming processes",
+      "code": "ps aux --sort=-%mem | head -n 15",
+      "desc": "Lists the top 15 processes sorted by memory consumption (use -%cpu for CPU)."
+    },
+    {
+      "id": "srv-6",
+      "title": "Manage firewall with UFW",
+      "code": "sudo ufw status numbered\nsudo ufw allow 443/tcp\nsudo ufw reload",
+      "desc": "Lists active firewall rules and opens TCP port 443."
+    },
+    {
+      "id": "srv-7",
+      "title": "Set ownership and permissions",
+      "code": "sudo chown -R www-data:www-data /var/www/myapp\nsudo chmod -R 750 /var/www/myapp",
+      "desc": "Recursively sets owner/group and directory/file permissions for a web app."
+    },
+    {
+      "id": "srv-8",
+      "title": "Test and reload Nginx",
+      "code": "sudo nginx -t && sudo systemctl reload nginx",
+      "desc": "Validates Nginx configuration syntax before applying a zero-downtime reload."
+    },
+    {
+      "id": "srv-9",
+      "title": "Inspect HTTP headers and redirects",
+      "code": "curl -IL https://example.com",
+      "desc": "Fetches HTTP response headers (-I) while following redirects (-L)."
+    },
+    {
+      "id": "srv-10",
+      "title": "DNS lookup with dig",
+      "code": "dig +short A example.com\ndig +short MX example.com",
+      "desc": "Queries DNS A or MX records concisely."
+    },
+    {
+      "id": "srv-11",
+      "title": "Issue or renew SSL certificate (Certbot)",
+      "code": "sudo certbot --nginx -d example.com -d www.example.com\nsudo certbot renew --dry-run",
+      "desc": "Provisions a Let's Encrypt TLS certificate for Nginx and tests automatic renewal."
+    },
+    {
+      "id": "srv-12",
+      "title": "Persistent terminal session with tmux",
+      "code": "tmux new -s deploy\ntmux ls\ntmux attach -t deploy",
+      "desc": "Runs long-lived server tasks that survive SSH disconnects (detach with Ctrl+B, then D)."
+    },
+    {
+      "id": "srv-13",
+      "title": "Run background process with nohup",
+      "code": "nohup ./myapp > app.log 2>&1 &",
+      "desc": "Starts a process detached from the terminal, redirecting stdout and stderr to app.log."
+    },
+    {
+      "id": "srv-14",
+      "title": "Atomic symlink switch (zero-downtime deploy)",
+      "code": "ln -sfn /var/www/releases/v2 /var/www/current",
+      "desc": "Updates the 'current' symlink atomically to point to a new release directory."
+    },
+    {
+      "id": "srv-15",
+      "title": "Edit and list cron jobs",
+      "code": "crontab -l\ncrontab -e",
+      "desc": "Lists or edits scheduled recurring cron jobs for the current user."
+    },
+    {
+      "id": "srv-16",
+      "title": "Update system packages (Debian/Ubuntu)",
+      "code": "sudo apt update && sudo apt upgrade -y",
+      "desc": "Refreshes package lists and installs available upgrades."
+    }
+  ]
+}

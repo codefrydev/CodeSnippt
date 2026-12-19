@@ -33,6 +33,10 @@ function modeForCategory(category) {
         case 'Git':
         case '.NET CLI':
         case 'Python':
+        case 'Docker':
+        case 'Shell':
+        case 'SSH':
+        case 'Linux & Server':
             return 'text/x-sh';
         case 'Web':
             return 'javascript';
@@ -101,12 +105,30 @@ function readCategoryFromLocation() {
     return { category: 'All', fixUrl: true };
 }
 
+const BASE_PAGE_TITLE = 'Dev Snippets Cheat Sheet — C#, SQL, Git, .NET CLI, Docker, SSH & Linux Commands';
+const CANONICAL_BASE = 'https://codefrydev.in/CodeSnippt/';
+
+function syncSeoMetadata(category) {
+    document.title =
+        category === 'All'
+            ? BASE_PAGE_TITLE
+            : `${category} Snippets & Commands — Dev Snippets Cheat Sheet`;
+
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) {
+        const canonicalUrl = new URL(CANONICAL_BASE);
+        if (category !== 'All') canonicalUrl.searchParams.set('cat', category);
+        canonicalEl.setAttribute('href', canonicalUrl.toString());
+    }
+}
+
 function syncUrlToCategory(category, mode) {
     const url = new URL(window.location.href);
     if (category === 'All') url.searchParams.delete('cat');
     else url.searchParams.set('cat', category);
     const fn = mode === 'push' ? history.pushState : history.replaceState;
     fn.call(history, null, '', url);
+    syncSeoMetadata(category);
 }
 
 const categoryNav = document.getElementById('category-nav');
@@ -203,6 +225,7 @@ async function loadSnippets() {
         activeCategory = fromUrl.category;
         activeCategoryTitle.textContent = `${activeCategory} Snippets`;
         syncMobileCategoryLabel();
+        syncSeoMetadata(activeCategory);
         if (fromUrl.fixUrl) syncUrlToCategory(activeCategory, 'replace');
         appStatus.classList.add('hidden');
         snippetsContainerEl.classList.remove('hidden');
@@ -424,6 +447,7 @@ window.addEventListener('popstate', () => {
     activeCategory = fromUrl.category;
     activeCategoryTitle.textContent = `${activeCategory} Snippets`;
     syncMobileCategoryLabel();
+    syncSeoMetadata(activeCategory);
     if (fromUrl.fixUrl) syncUrlToCategory(activeCategory, 'replace');
     renderSidebar();
     renderSnippets();

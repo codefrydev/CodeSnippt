@@ -3,7 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dev Snippets Cheat Sheet</title>
+    <title>Dev Snippets Cheat Sheet — C#, SQL, Git, .NET CLI, Docker, SSH &amp; Linux Commands</title>
+    <meta name="description" content="Free copy-paste developer cheat sheet with 150+ popular C#, SQL, Git, .NET CLI, Python, Docker, SSH, Shell, Vim, Nano, Regex, and Linux server commands." />
+    <meta name="keywords" content="C# snippets, SQL queries, Git commands, .NET CLI, Docker commands, SSH commands, Linux server commands, Bash shell, Vim shortcuts, Nano shortcuts, Regex cheat sheet, Python venv, developer cheat sheet" />
+    <meta name="author" content="PrashantUnity" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="theme-color" content="#030712" />
+    <link rel="canonical" href="https://codefrydev.in/CodeSnippt/" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dev Snippets Cheat Sheet" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://codefrydev.in/CodeSnippt/" />
+    <meta property="og:title" content="Dev Snippets Cheat Sheet — C#, SQL, Git, .NET CLI, Docker, SSH &amp; Linux" />
+    <meta property="og:description" content="Instant search and one-click copy for everyday C#, SQL, Git, .NET CLI, Python, Docker, SSH, and Linux server commands." />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Dev Snippets Cheat Sheet — C#, SQL, Git, .NET CLI, Docker, SSH &amp; Linux" />
+    <meta name="twitter:description" content="Instant search and one-click copy for everyday C#, SQL, Git, .NET CLI, Python, Docker, SSH, and Linux server commands." />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Dev Snippets Cheat Sheet",
+      "url": "https://codefrydev.in/CodeSnippt/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "description": "Free searchable developer cheat sheet for C#, SQL, Git, .NET CLI, Python, Docker, SSH, Shell, Vim, Nano, Regex, and Linux server commands.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.17/codemirror.min.css" crossorigin="anonymous" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.17/theme/dracula.min.css" crossorigin="anonymous" />
@@ -120,6 +162,11 @@
         <div class="flex-1 overflow-y-auto bg-[#0a0f18] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 lg:p-8">
             <div id="app-status" class="flex flex-col items-center justify-center min-h-[400px] text-gray-400">
                 <p id="app-status-message" class="text-lg">Loading snippets…</p>
+                <noscript>
+                    <div class="mt-4 max-w-xl text-center text-sm text-gray-300">
+                        <p>Enable JavaScript to search and copy developer snippets across C#, SQL, Git, .NET CLI, Python, Docker, SSH, Shell, Linux &amp; Server, and Web.</p>
+                    </div>
+                </noscript>
             </div>
             <div id="snippets-container" class="hidden gap-6 transition-all duration-200"></div>
             <div id="empty-state" class="hidden flex flex-col items-center justify-center h-full text-gray-500 min-h-[400px]">

@@ -79,6 +79,66 @@
       "title": "Multi-author commit script",
       "code": "#!/usr/bin/env bash\n# multi-author-commit.sh — commit staged changes with a random author identity\n\nset -euo pipefail\n\n# Add as many contributors as you want (name|email)\nAUTHORS=(\n  \"Alice|alice@users.noreply.github.com\"\n  \"Bob|bob@users.noreply.github.com\"\n  \"Carol|carol@users.noreply.github.com\"\n  \"Dave|dave@users.noreply.github.com\"\n  \"Eve|eve@users.noreply.github.com\"\n)\n\nCOMMIT_MSG=\"${1:-Update content}\"\n\n# Pick random author\nidx=$((RANDOM % ${#AUTHORS[@]}))\nentry=\"${AUTHORS[$idx]}\"\nname=\"${entry%%|*}\"\nemail=\"${entry##*|}\"\n\nif ! git diff --cached --quiet; then\n  git commit --author=\"${name} <${email}>\" -m \"${COMMIT_MSG}\"\n  echo \"Committed as: ${name} <${email}>\"\nelse\n  echo \"Nothing staged. Run: git add <files>\"\n  exit 1\nfi",
       "desc": "Bash script: picks a random author from AUTHORS and commits staged changes. Save as commit.sh and run after git add."
+    },
+    {
+      "id": "git-14",
+      "title": "Amend last commit",
+      "code": "git add .\ngit commit --amend --no-edit",
+      "desc": "Adds staged changes to the previous commit without changing its commit message."
+    },
+    {
+      "id": "git-15",
+      "title": "Interactive rebase last N commits",
+      "code": "git rebase -i HEAD~3",
+      "desc": "Opens an interactive editor to squash, reword, reorder, or drop the last 3 commits."
+    },
+    {
+      "id": "git-16",
+      "title": "Cherry-pick a commit",
+      "code": "git cherry-pick <commit-hash>",
+      "desc": "Applies a specific commit from another branch onto the current branch."
+    },
+    {
+      "id": "git-17",
+      "title": "Discard or unstage file changes",
+      "code": "git restore <file>\ngit restore --staged <file>",
+      "desc": "Discards unstaged working tree changes, or unstages a file without losing edits."
+    },
+    {
+      "id": "git-18",
+      "title": "Fetch and prune deleted branches",
+      "code": "git fetch --all --prune",
+      "desc": "Updates remote-tracking branches and removes stale references deleted on the remote."
+    },
+    {
+      "id": "git-19",
+      "title": "Pull with rebase",
+      "code": "git pull --rebase origin main",
+      "desc": "Fetches remote changes and replays your local commits on top of main for a linear history."
+    },
+    {
+      "id": "git-20",
+      "title": "List and pop a stash",
+      "code": "git stash list\ngit stash pop",
+      "desc": "Lists saved stashes and re-applies the most recent stash while removing it from the stack."
+    },
+    {
+      "id": "git-21",
+      "title": "Create and push an annotated tag",
+      "code": "git tag -a v1.0.0 -m \"Release v1.0.0\"\ngit push origin v1.0.0",
+      "desc": "Creates a release tag with a message and pushes it to origin."
+    },
+    {
+      "id": "git-22",
+      "title": "Search commit history for a string",
+      "code": "git log -S \"searchTerm\" --oneline",
+      "desc": "Finds commits that added or removed occurrences of the given string."
+    },
+    {
+      "id": "git-23",
+      "title": "Remove untracked files and folders",
+      "code": "git clean -fdn   # dry run first\ngit clean -fd    # delete untracked files & directories",
+      "desc": "Previews (-n) and removes untracked files and directories from the working tree."
     }
   ]
 }

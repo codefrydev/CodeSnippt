@@ -61,6 +61,168 @@
       "title": "IHttpClientFactory: named client",
       "code": "HttpClient client = httpClientFactory.CreateClient(\"MyApi\");\n// Register in DI: builder.Services.AddHttpClient(\"MyApi\", c =>\n// {\n//     c.BaseAddress = new Uri(\"https://api.example.com/\");\n//     c.DefaultRequestHeaders.Add(\"Accept\", \"application/json\");\n// });",
       "desc": "Resolves a configured named HttpClient from IHttpClientFactory (typical in ASP.NET Core)."
+    },
+    {
+      "id": "cs-11",
+      "title": "Record type with nondestructive mutation",
+      "code": "public record UserDto(int Id, string Name, string Role);\n\nvar user = new UserDto(1, \"Ada\", \"User\");\nvar admin = user with { Role = \"Admin\" };",
+      "desc": "Defines an immutable reference type with value-based equality and creates a modified copy using 'with'."
+    },
+    {
+      "id": "cs-12",
+      "title": "Switch expression pattern matching",
+      "code": "string label = statusCode switch\n{\n    200 or 201 => \"Success\",\n    >= 400 and < 500 => \"Client Error\",\n    >= 500 => \"Server Error\",\n    _ => \"Other\"\n};",
+      "desc": "Maps values and ranges concisely using C# switch expressions and relational patterns."
+    },
+    {
+      "id": "cs-13",
+      "title": "LINQ: GroupBy and aggregate",
+      "code": "var totalsByCategory = orders\n    .GroupBy(o => o.Category)\n    .Select(g => new\n    {\n        Category = g.Key,\n        Count = g.Count(),\n        Total = g.Sum(x => x.Amount)\n    })\n    .OrderByDescending(x => x.Total)\n    .ToList();",
+      "desc": "Groups items by key and computes count and sum per group."
+    },
+    {
+      "id": "cs-14",
+      "title": "Dictionary: Safe lookup with TryGetValue",
+      "code": "if (cache.TryGetValue(key, out var value))\n{\n    return value;\n}\nreturn defaultValue;",
+      "desc": "Avoids double lookup and KeyNotFoundException when reading from a Dictionary."
+    },
+    {
+      "id": "cs-15",
+      "title": "StringBuilder for loop concatenation",
+      "code": "var sb = new StringBuilder();\nforeach (var item in items)\n{\n    sb.AppendLine($\"- {item}\");\n}\nstring result = sb.ToString();",
+      "desc": "Efficiently builds strings inside loops without allocating intermediate string instances."
+    },
+    {
+      "id": "cs-16",
+      "title": "Async method with CancellationToken",
+      "code": "public async Task<string> FetchDataAsync(CancellationToken ct = default)\n{\n    await Task.Delay(TimeSpan.FromSeconds(1), ct);\n    ct.ThrowIfCancellationRequested();\n    return \"done\";\n}",
+      "desc": "Propagates CancellationToken through async calls so work can be cancelled cleanly."
+    },
+    {
+      "id": "cs-17",
+      "title": "Run async tasks in parallel (Task.WhenAll)",
+      "code": "var tasks = urls.Select(url => httpClient.GetStringAsync(url));\nstring[] responses = await Task.WhenAll(tasks);",
+      "desc": "Awaits multiple independent async operations concurrently."
+    },
+    {
+      "id": "cs-18",
+      "title": "Parallel.ForEachAsync with max concurrency",
+      "code": "var options = new ParallelOptions { MaxDegreeOfParallelism = 4, CancellationToken = ct };\nawait Parallel.ForEachAsync(items, options, async (item, token) =>\n{\n    await ProcessItemAsync(item, token);\n});",
+      "desc": "Processes a collection asynchronously while bounding concurrent operations."
+    },
+    {
+      "id": "cs-19",
+      "title": "Raw string literal (C# 11+)",
+      "code": "string json = \"\"\"\n    {\n      \"name\": \"CodeSnippet\",\n      \"active\": true\n    }\n    \"\"\";",
+      "desc": "Writes multi-line strings with quotes and indentation without escaping backslashes or quotes."
+    },
+    {
+      "id": "cs-20",
+      "title": "Exception filter with try/catch",
+      "code": "try\n{\n    await CallExternalApiAsync();\n}\ncatch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.TooManyRequests)\n{\n    logger.LogWarning(ex, \"Rate limited by upstream API\");\n}",
+      "desc": "Catches an exception only when a specific condition is met using the 'when' filter."
+    },
+    {
+      "id": "cs-21",
+      "title": "Newtonsoft.Json: Serialize",
+      "code": "var settings = new JsonSerializerSettings\n{\n    ContractResolver = new CamelCasePropertyNamesContractResolver(),\n    Formatting = Formatting.Indented,\n    NullValueHandling = NullValueHandling.Ignore\n};\nstring json = JsonConvert.SerializeObject(person, settings);",
+      "desc": "Serializes an object to indented camelCase JSON using Newtonsoft.Json, omitting null properties."
+    },
+    {
+      "id": "cs-22",
+      "title": "Newtonsoft.Json: Deserialize",
+      "code": "Person? person = JsonConvert.DeserializeObject<Person>(json);\n\n// Or read fields dynamically with JObject\nJObject obj = JObject.Parse(json);\nstring? name = (string?)obj[\"name\"];",
+      "desc": "Deserializes JSON into a typed object or parses ad-hoc fields with JObject using Newtonsoft.Json."
+    },
+    {
+      "id": "cs-23",
+      "title": "System.Text.Json: Read dynamic JSON with JsonNode",
+      "code": "JsonNode? root = JsonNode.Parse(json);\nstring? name = root?[\"user\"]?[\"name\"]?.GetValue<string>();\nint count = root?[\"items\"]?.AsArray().Count ?? 0;",
+      "desc": "Navigates and reads JSON properties dynamically without defining a POCO class using System.Text.Json.Nodes."
+    },
+    {
+      "id": "cs-24",
+      "title": "HttpClient: GET and deserialize JSON",
+      "code": "UserDto? user = await httpClient.GetFromJsonAsync<UserDto>(\n    \"https://api.example.com/users/42\",\n    cancellationToken);",
+      "desc": "Sends a GET request and deserializes the JSON response directly into a type using System.Net.Http.Json."
+    },
+    {
+      "id": "cs-25",
+      "title": "HttpClient: PUT JSON",
+      "code": "var payload = new UpdateUserRequest(\"Ada\", \"Admin\");\nusing HttpResponseMessage response = await httpClient.PutAsJsonAsync(\n    \"https://api.example.com/users/42\",\n    payload,\n    cancellationToken);\nresponse.EnsureSuccessStatusCode();\nUserDto? updated = await response.Content.ReadFromJsonAsync<UserDto>(cancellationToken);",
+      "desc": "Sends a PUT request with a JSON body via PutAsJsonAsync and deserializes the updated resource."
+    },
+    {
+      "id": "cs-26",
+      "title": "HttpClient: PATCH JSON",
+      "code": "using var content = JsonContent.Create(new { Role = \"Editor\" });\nusing HttpResponseMessage response = await httpClient.PatchAsync(\n    \"https://api.example.com/users/42\",\n    content,\n    cancellationToken);\nresponse.EnsureSuccessStatusCode();",
+      "desc": "Sends a partial update via HTTP PATCH with a JSON payload."
+    },
+    {
+      "id": "cs-27",
+      "title": "HttpClient: DELETE request",
+      "code": "using HttpResponseMessage response = await httpClient.DeleteAsync(\n    \"https://api.example.com/users/42\",\n    cancellationToken);\nresponse.EnsureSuccessStatusCode();",
+      "desc": "Sends an HTTP DELETE request and throws if the status code is not 2xx."
+    },
+    {
+      "id": "cs-28",
+      "title": "HttpClient: POST form-urlencoded (OAuth / tokens)",
+      "code": "using var form = new FormUrlEncodedContent(new Dictionary<string, string>\n{\n    [\"grant_type\"] = \"client_credentials\",\n    [\"client_id\"] = clientId,\n    [\"client_secret\"] = clientSecret\n});\nusing HttpResponseMessage response = await httpClient.PostAsync(\"https://auth.example.com/token\", form);\nresponse.EnsureSuccessStatusCode();\nstring tokenJson = await response.Content.ReadAsStringAsync();",
+      "desc": "Sends application/x-www-form-urlencoded data, commonly used for OAuth2 token endpoints."
+    },
+    {
+      "id": "cs-29",
+      "title": "HttpClient: Upload file (multipart/form-data)",
+      "code": "using var form = new MultipartFormDataContent();\nawait using var fileStream = File.OpenRead(\"report.pdf\");\nusing var fileContent = new StreamContent(fileStream);\nfileContent.Headers.ContentType = new MediaTypeHeaderValue(\"application/pdf\");\nform.Add(fileContent, \"file\", \"report.pdf\");\n\nusing HttpResponseMessage response = await httpClient.PostAsync(\"https://api.example.com/upload\", form);\nresponse.EnsureSuccessStatusCode();",
+      "desc": "Uploads a file using MultipartFormDataContent and a streaming file body."
+    },
+    {
+      "id": "cs-30",
+      "title": "Source-generated Regex (.NET 7+)",
+      "code": "public static partial class Patterns\n{\n    [GeneratedRegex(@\"^[a-zA-Z0-9_-]{3,20}$\", RegexOptions.Compiled)]\n    public static partial Regex Username();\n}\n\nbool isValid = Patterns.Username().IsMatch(input);",
+      "desc": "Generates compile-time regex matching code with zero runtime reflection overhead."
+    },
+    {
+      "id": "cs-31",
+      "title": "BackgroundService worker",
+      "code": "public sealed class SyncWorker(ILogger<SyncWorker> logger) : BackgroundService\n{\n    protected override async Task ExecuteAsync(CancellationToken stoppingToken)\n    {\n        using var timer = new PeriodicTimer(TimeSpan.FromMinutes(5));\n        while (await timer.WaitForNextTickAsync(stoppingToken))\n        {\n            logger.LogInformation(\"Running periodic sync at {Time}\", DateTimeOffset.UtcNow);\n        }\n    }\n}",
+      "desc": "Runs a periodic background job in ASP.NET Core / Generic Host using PeriodicTimer."
+    },
+    {
+      "id": "cs-32",
+      "title": "Channel<T> producer/consumer queue",
+      "code": "var channel = Channel.CreateBounded<string>(new BoundedChannelOptions(100)\n{\n    FullMode = BoundedChannelFullMode.Wait\n});\n\n// Producer\nawait channel.Writer.WriteAsync(\"job-1\", ct);\nchannel.Writer.Complete();\n\n// Consumer\nawait foreach (var item in channel.Reader.ReadAllAsync(ct))\n{\n    await ProcessAsync(item, ct);\n}",
+      "desc": "Implements an async, thread-safe producer/consumer pipeline with backpressure."
+    },
+    {
+      "id": "cs-33",
+      "title": "Strongly-typed configuration (IOptions<T>)",
+      "code": "// Program.cs\nbuilder.Services.Configure<JwtOptions>(builder.Configuration.GetSection(\"Jwt\"));\n\n// Service\npublic sealed class AuthService(IOptions<JwtOptions> options)\n{\n    private readonly JwtOptions _jwt = options.Value;\n}",
+      "desc": "Binds a configuration section to a strongly-typed class and injects it via IOptions<T>."
+    },
+    {
+      "id": "cs-34",
+      "title": "SHA-256 hash as hex string",
+      "code": "byte[] bytes = Encoding.UTF8.GetBytes(input);\nbyte[] hash = SHA256.HashData(bytes);\nstring hex = Convert.ToHexStringLower(hash);",
+      "desc": "Computes a SHA-256 digest in one allocation-free call and formats it as lowercase hex (.NET 9+; use Convert.ToHexString(...).ToLowerInvariant() on older .NET)."
+    },
+    {
+      "id": "cs-35",
+      "title": "DateTimeOffset UTC & ISO 8601 format",
+      "code": "DateTimeOffset utcNow = DateTimeOffset.UtcNow;\nstring iso8601 = utcNow.ToString(\"O\");\nDateTimeOffset parsed = DateTimeOffset.Parse(iso8601, CultureInfo.InvariantCulture);",
+      "desc": "Formats and parses timestamps in round-trip ISO 8601 format with timezone offset."
+    },
+    {
+      "id": "cs-36",
+      "title": "LINQ: DistinctBy and Chunk",
+      "code": "var uniqueUsers = users.DistinctBy(u => u.Email).ToList();\nforeach (var batch in uniqueUsers.Chunk(50))\n{\n    await SaveBatchAsync(batch);\n}",
+      "desc": "Deduplicates by a key selector with DistinctBy and splits collections into fixed-size batches with Chunk."
+    },
+    {
+      "id": "cs-37",
+      "title": "Global exception handler (IExceptionHandler)",
+      "code": "public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IExceptionHandler\n{\n    public async ValueTask<bool> TryHandleAsync(HttpContext ctx, Exception ex, CancellationToken ct)\n    {\n        logger.LogError(ex, \"Unhandled exception\");\n        ctx.Response.StatusCode = StatusCodes.Status500InternalServerError;\n        await ctx.Response.WriteAsJsonAsync(new { error = \"Internal server error\" }, ct);\n        return true;\n    }\n}",
+      "desc": "Handles unhandled ASP.NET Core exceptions centrally using IExceptionHandler (.NET 8+)."
     }
   ]
 }

@@ -37,6 +37,132 @@
       "title": "Watch run",
       "code": "dotnet watch run",
       "desc": "Runs the app and auto-restarts on file changes."
+    },
+    {
+      "id": "net-7",
+      "title": "Build in Release mode",
+      "code": "dotnet build -c Release",
+      "desc": "Compiles the project or solution using the Release configuration."
+    },
+    {
+      "id": "net-8",
+      "title": "Publish self-contained app",
+      "code": "dotnet publish -c Release -r linux-x64 --self-contained true -o ./publish",
+      "desc": "Publishes a self-contained deployment bundle for a specific runtime identifier (RID)."
+    },
+    {
+      "id": "net-9",
+      "title": "Clean and restore solution",
+      "code": "dotnet clean && dotnet restore",
+      "desc": "Clears previous build outputs and restores NuGet packages."
+    },
+    {
+      "id": "net-10",
+      "title": "Manage user secrets",
+      "code": "dotnet user-secrets init\ndotnet user-secrets set \"ConnectionStrings:Default\" \"Server=...\"",
+      "desc": "Stores sensitive configuration values locally outside source control during development."
+    },
+    {
+      "id": "net-11",
+      "title": "Format code with dotnet format",
+      "code": "dotnet format",
+      "desc": "Applies .editorconfig and code-style formatting rules across the project or solution."
+    },
+    {
+      "id": "net-12",
+      "title": "Create solution and add project",
+      "code": "dotnet new sln -n MyApp\ndotnet sln add src/MyApp.Api/MyApp.Api.csproj",
+      "desc": "Creates a .sln file and links an existing project to it."
+    },
+    {
+      "id": "net-13",
+      "title": "Run a specific project with launch profile",
+      "code": "dotnet run --project src/MyApi/MyApi.csproj --launch-profile https",
+      "desc": "Runs a specific project from the solution root using a named profile from launchSettings.json."
+    },
+    {
+      "id": "net-14",
+      "title": "List templates and create console / test projects",
+      "code": "dotnet new list\ndotnet new console -n MyApp\ndotnet new xunit -n MyApp.Tests",
+      "desc": "Lists installed templates and scaffolds a console app or xUnit test project."
+    },
+    {
+      "id": "net-15",
+      "title": "Add or remove a project reference",
+      "code": "dotnet add src/MyApi/MyApi.csproj reference src/MyCore/MyCore.csproj\ndotnet remove src/MyApi/MyApi.csproj reference src/MyCore/MyCore.csproj",
+      "desc": "Links or unlinks a project-to-project dependency."
+    },
+    {
+      "id": "net-16",
+      "title": "List, update, or remove NuGet packages",
+      "code": "dotnet list package\ndotnet list package --outdated\ndotnet remove package Newtonsoft.Json",
+      "desc": "Inspects installed packages, checks for newer versions, or removes a package."
+    },
+    {
+      "id": "net-17",
+      "title": "Check for vulnerable NuGet packages",
+      "code": "dotnet list package --vulnerable --include-transitive",
+      "desc": "Scans direct and transitive dependencies for known security vulnerabilities."
+    },
+    {
+      "id": "net-18",
+      "title": "Install or update a global .NET tool",
+      "code": "dotnet tool install --global dotnet-ef\ndotnet tool update --global dotnet-ef\ndotnet tool list --global",
+      "desc": "Installs, updates, or lists global CLI tools such as dotnet-ef."
+    },
+    {
+      "id": "net-19",
+      "title": "Trust local HTTPS dev certificate",
+      "code": "dotnet dev-certs https --trust",
+      "desc": "Generates and trusts the ASP.NET Core localhost HTTPS development certificate."
+    },
+    {
+      "id": "net-20",
+      "title": "Filter unit tests by name or category",
+      "code": "dotnet test --filter \"FullyQualifiedName~UserServiceTests\"\ndotnet test --filter \"Category=Integration\"",
+      "desc": "Runs a subset of tests matching a class/method name or test trait."
+    },
+    {
+      "id": "net-21",
+      "title": "EF Core: Remove last unapplied migration",
+      "code": "dotnet ef migrations remove",
+      "desc": "Reverts and deletes the most recent Entity Framework Core migration before it is applied."
+    },
+    {
+      "id": "net-22",
+      "title": "EF Core: Generate idempotent SQL script",
+      "code": "dotnet ef migrations script --idempotent -o migrate.sql",
+      "desc": "Exports an idempotent SQL migration script safe to run against production databases."
+    },
+    {
+      "id": "net-23",
+      "title": "EF Core: Scaffold DbContext from database",
+      "code": "dotnet ef dbcontext scaffold \"Name=ConnectionStrings:Default\" Microsoft.EntityFrameworkCore.SqlServer -o Models",
+      "desc": "Reverse-engineers entity classes and a DbContext from an existing database."
+    },
+    {
+      "id": "net-24",
+      "title": "Pack and push a NuGet package",
+      "code": "dotnet pack -c Release -o ./nupkg\ndotnet nuget push ./nupkg/*.nupkg --api-key $NUGET_API_KEY --source https://api.nuget.org/v3/index.json",
+      "desc": "Builds a .nupkg archive and publishes it to NuGet.org or a private feed."
+    },
+    {
+      "id": "net-25",
+      "title": "Clear local NuGet caches",
+      "code": "dotnet nuget locals all --clear",
+      "desc": "Clears all local NuGet HTTP, global-packages, and temp caches."
+    },
+    {
+      "id": "net-26",
+      "title": "Inspect installed .NET SDKs and runtimes",
+      "code": "dotnet --info\ndotnet --list-sdks\ndotnet --list-runtimes",
+      "desc": "Displays environment details and all installed .NET SDK and runtime versions."
+    },
+    {
+      "id": "net-27",
+      "title": "Pin .NET SDK version with global.json",
+      "code": "dotnet new globaljson --sdk-version 9.0.100 --roll-forward latestFeature",
+      "desc": "Creates a global.json file to lock the .NET SDK version used by the repository."
     }
   ]
 }

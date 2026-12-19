@@ -1,0 +1,54 @@
+{
+  "category": "SSH",
+  "iconKey": "Terminal",
+  "snippets": [
+    {
+      "id": "ssh-1",
+      "title": "Connect with key and custom port",
+      "code": "ssh -i ~/.ssh/id_ed25519 -p 2222 user@server.example.com",
+      "desc": "Connects to a remote host using a specific private key and non-default SSH port."
+    },
+    {
+      "id": "ssh-2",
+      "title": "Copy SSH public key to server",
+      "code": "ssh-copy-id -i ~/.ssh/id_ed25519.pub user@server.example.com",
+      "desc": "Appends your local public key to the remote user's ~/.ssh/authorized_keys for passwordless login."
+    },
+    {
+      "id": "ssh-3",
+      "title": "Local port forwarding (SSH tunnel)",
+      "code": "ssh -L 5432:localhost:5432 -N user@server.example.com",
+      "desc": "Forwards local port 5432 to port 5432 on the remote server without opening a remote shell."
+    },
+    {
+      "id": "ssh-4",
+      "title": "SOCKS5 proxy tunnel",
+      "code": "ssh -D 1080 -q -C -N user@server.example.com",
+      "desc": "Starts a compressed (-C), quiet (-q) SOCKS5 proxy on localhost:1080 through the SSH server."
+    },
+    {
+      "id": "ssh-5",
+      "title": "Copy files with scp",
+      "code": "scp -P 22 -r ./dist user@server.example.com:/var/www/myapp",
+      "desc": "Securely copies a local file or directory (-r) to a remote server over SSH."
+    },
+    {
+      "id": "ssh-6",
+      "title": "Sync files with rsync over SSH",
+      "code": "rsync -avz --delete --progress -e \"ssh -p 22\" ./dist/ user@server.example.com:/var/www/myapp/",
+      "desc": "Incrementally syncs local files to a remote directory, transferring only changes."
+    },
+    {
+      "id": "ssh-7",
+      "title": "Run a single command on remote server",
+      "code": "ssh user@server.example.com \"sudo systemctl status nginx --no-pager\"",
+      "desc": "Executes a command on the remote host and exits immediately."
+    },
+    {
+      "id": "ssh-8",
+      "title": "SSH config host alias (~/.ssh/config)",
+      "code": "Host prod-api\n    HostName 203.0.113.10\n    User deploy\n    Port 22\n    IdentityFile ~/.ssh/id_ed25519\n    ServerAliveInterval 60",
+      "desc": "Defines a short alias so you can connect with 'ssh prod-api' and keep idle sessions alive."
+    }
+  ]
+}
